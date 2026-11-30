@@ -26,6 +26,7 @@
   --ifg-muted: #f2f2f2;            /* sfondo card */
   --ifg-placeholder: #d9dfe2;      /* segnaposto immagini */
   --ifg-white: #ffffff;
+  --ifg-placeholder-text: #5b737a; /* segnaposto nei campi (contrasto 5:1 sul bianco) */
   --ifg-line: rgba(0, 59, 76, 0.2);
 
   --ifg-font-body: "Lato", "Helvetica Neue", Arial, sans-serif;
@@ -1142,7 +1143,11 @@ em { color: inherit; }
 }
 .tm-input.uk-textarea { height: auto; padding: 12px 16px; resize: vertical; }
 .tm-input:focus { border-color: var(--ifg-primary); outline: none; box-shadow: 0 0 0 1px var(--ifg-primary); }
-.tm-input::placeholder { color: rgba(0, 59, 76, 0.45); }
+/* Testo segnaposto dei campi: contrasto AA (≥ 4,5:1 sul bianco) */
+.tm-input::placeholder,
+.uk-search-default .uk-search-input::placeholder,
+.uk-search-large .uk-search-input::placeholder,
+.tm-file .uk-input::placeholder { color: var(--ifg-placeholder-text); opacity: 1; }
 
 /* File: campo con il nome del file + bottone */
 .tm-file { display: flex !important; gap: 12px; align-items: center; }
