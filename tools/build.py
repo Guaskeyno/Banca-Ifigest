@@ -129,8 +129,8 @@ def placeholder(cls="", label="Immagine", hint=""):
 
 
 def is_banca(slug):
-    """Marchio Banca Ifigest e tema chiaro (#DDE9EE) su tutte le pagine tranne Il Gruppo."""
-    return slug != "il-gruppo.html"
+    """Marchio Banca Ifigest e tema chiaro (#DDE9EE) su tutte le pagine tranne Il Gruppo e Lavora con noi."""
+    return slug not in ("il-gruppo.html", "lavora-con-noi.html")
 
 
 def logo(slug, where):
@@ -1471,7 +1471,7 @@ CAREERS_TO = "risorseumane@bancaifigest.it"
 CAREERS_TO_LBP = "recruiting@lbpartners.it"
 # Indirizzo del servizio che riceve il modulo e invia le email (vuoto = invio non ancora attivo).
 CAREERS_FORM_ENDPOINT = ""
-CAREERS_COMPANIES = ["Banca Ifigest", "L&B Partners SpA", "L&B Capital", "Altro (specificare)"]
+CAREERS_COMPANIES = ["Banca Ifigest", "L&B Partners SpA", "L&B Capital SGR", "Altro (specificare)"]
 CAREERS_MESSAGE_MAX = 250
 
 
@@ -1500,7 +1500,7 @@ def careers_form():
         form_field("nome", "Nome", text("nome", extra=' autocomplete="given-name"'), "1-2"),
         form_field("cognome", "Cognome", text("cognome", extra=' autocomplete="family-name"'), "1-2"),
         form_field("email", "Email", text("email", "email", ' autocomplete="email" inputmode="email"'), "1-2"),
-        form_field("telefono", "Telefono", text("telefono", "tel", ' autocomplete="tel" inputmode="tel" placeholder="+39 333 1234567"'), "1-2"),
+        form_field("telefono", "Telefono", text("telefono", "tel", ' autocomplete="tel" inputmode="tel" placeholder="333 1234567"'), "1-2"),
         form_field("cv", "Allega CV (max 5 MB, formato PDF)", cv, hint="Formato PDF, dimensione massima 5 MB"),
         form_field("societa", "Seleziona la società per la quale si invia la candidatura",
                    '<select class="uk-select tm-input" id="societa" name="societa" required aria-describedby="societa-error">'

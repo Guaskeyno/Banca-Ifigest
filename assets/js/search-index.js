@@ -166,6 +166,6 @@ window.IFIGEST_SEARCH_INDEX = [
   "url": "lavora-con-noi.html",
   "title": "Lavora con noi",
   "description": "Costruiamo insieme il futuro del Gruppo Bancario Ifigest: invia la tua candidatura.",
-  "text": "lavora con noi candidatura cv carriere risorse umane offerte di lavoro Lavora con noi Costruiamo insieme il futuro del Gruppo Bancario Ifigest Invia la tua candidatura compilando il modulo di seguito. Nome Cognome Email Telefono Allega CV (max 5 MB, formato PDF) Scegli file Formato PDF, dimensione massima 5 MB Seleziona la società per la quale si invia la candidatura Seleziona Banca Ifigest L&amp;B Partners SpA L&amp;B Capital Altro (specificare) Specificare la società Messaggio (facoltativo) 0 /250 caratteri Ho letto e accetto la Privacy Policy Invia"
+  "text": "lavora con noi candidatura cv carriere risorse umane offerte di lavoro Lavora con noi Costruiamo insieme il futuro del Gruppo Bancario Ifigest Invia la tua candidatura compilando il modulo di seguito. Nome Cognome Email Telefono Allega CV (max 5 MB, formato PDF) Scegli file Formato PDF, dimensione massima 5 MB Seleziona la società per la quale si invia la candidatura Seleziona Banca Ifigest L&amp;B Partners SpA L&amp;B Capital SGR Altro (specificare) Specificare la società Messaggio (facoltativo) 0 /250 caratteri Ho letto e accetto la Privacy Policy Invia"
  }
 ];

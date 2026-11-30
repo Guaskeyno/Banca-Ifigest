@@ -98,7 +98,7 @@
   var MSG_REQUIRED = 'Compilare questo campo';
   var CV_MAX_BYTES = 5 * 1024 * 1024;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var PHONE_RE = /^\+39(3\d{8,9}|0\d{5,10})$/;  // +39 seguito da cellulare (3…) o fisso (0…)
+  var PHONE_RE = /^(3\d{8,9}|0\d{5,10})$/;  // numero italiano senza prefisso: cellulare (3…) o fisso (0…)
 
   function initCareersForm() {
     var form = document.getElementById('tm-careers-form');
@@ -127,8 +127,7 @@
       telefono: function (el) {
         var v = phoneDigits(el.value.trim());
         if (!v) return MSG_REQUIRED;
-        if (v.indexOf('+39') !== 0) return 'Il numero deve iniziare con il prefisso +39';
-        return PHONE_RE.test(v) ? '' : 'Inserire un numero di telefono valido (es. +39 333 1234567)';
+        return PHONE_RE.test(v) ? '' : 'Inserire un numero di telefono valido, senza prefisso (es. 333 1234567)';
       },
       cv: function (el) {
         var file = el.files && el.files[0];
