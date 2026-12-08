@@ -225,9 +225,8 @@
         return;
       }
 
-      // Destinatari: Risorse Umane sempre, L&B Partners solo se scelta
-      var recipients = [form.dataset.to];
-      if (societa.value === 'L&B Partners SpA') recipients.push(form.dataset.toLbp);
+      // Destinatario: recruiting Banca Ifigest, oppure solo L&B Partners se scelta
+      var recipients = [societa.value === 'L&B Partners SpA' ? form.dataset.toLbp : form.dataset.to];
       var data = new FormData(form);
       data.append('destinatari', recipients.join(','));
 

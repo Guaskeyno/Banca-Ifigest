@@ -17,11 +17,11 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 |---|---|---|
 | `servizi-bancari-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
 
-## Consulenza e Servizi d'Investimento (`investimenti-e-risparmio.html`)
+## Consulenza e Servizi d'Investimento (`consulenza-e-servizi-di-investimento.html`)
 
 | File | Uso | Dimensioni consigliate |
 |---|---|---|
-| `investimenti-e-risparmio-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+| `consulenza-e-servizi-di-investimento-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
 
 ## Wealth Management (`wealth-management.html`)
 
@@ -34,36 +34,6 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 | File | Uso | Dimensioni consigliate |
 |---|---|---|
 | `collocamento-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-
-## Gestioni Patrimoniali (`gestioni-patrimoniali.html`)
-
-| File | Uso | Dimensioni consigliate |
-|---|---|---|
-| `gestioni-patrimoniali-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-
-## Prodotti Assicurativi (`prodotti-assicurativi.html`)
-
-| File | Uso | Dimensioni consigliate |
-|---|---|---|
-| `prodotti-assicurativi-hero.jpg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-| `prodotti-assicurativi-blocco-1.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-| `prodotti-assicurativi-blocco-2.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-
-## Richiedi il tuo POS (`richiedi-pos.html`)
-
-| File | Uso | Dimensioni consigliate |
-|---|---|---|
-| `richiedi-pos-hero.jpg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-| `richiedi-pos-blocco-1.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-| `richiedi-pos-blocco-2.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-
-## Finanza Strutturata (`finanza-strutturata.html`)
-
-| File | Uso | Dimensioni consigliate |
-|---|---|---|
-| `finanza-strutturata-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-| `finanza-strutturata-blocco-1.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-| `finanza-strutturata-blocco-2.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
 
 ## Lombard Loans (`lombard-loans.html`)
 
@@ -109,6 +79,12 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 |---|---|---|
 | `info-prodotti-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
 
+## Il Management (`il-management.html`)
+
+| File | Uso | Dimensioni consigliate |
+|---|---|---|
+| `il-management-hero.jpg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+
 ## Sostenibilità (`sostenibilita.html`)
 
 | File | Uso | Dimensioni consigliate |
@@ -120,6 +96,24 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 | File | Uso | Dimensioni consigliate |
 |---|---|---|
 | `area-soci-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+
+## Prodotti Assicurativi (`prodotti-assicurativi.html`)
+
+| File | Uso | Dimensioni consigliate |
+|---|---|---|
+| `prodotti-assicurativi-hero.jpg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+
+## Richiedi il tuo POS (`richiedi-pos.html`)
+
+| File | Uso | Dimensioni consigliate |
+|---|---|---|
+| `richiedi-pos-hero.jpg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+
+## Finanza Strutturata (`finanza-strutturata.html`)
+
+| File | Uso | Dimensioni consigliate |
+|---|---|---|
+| `finanza-strutturata-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
 
 ## Contatti (`contatti.html`)
 

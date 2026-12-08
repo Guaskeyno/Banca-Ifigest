@@ -47,4 +47,4 @@ Il testo di `privacy-policy.html` è copiato dalla privacy policy Iubenda di Ban
 
 ## Lavora con noi
 
-Il modulo di candidatura (`lavora-con-noi.html`) è validato in `assets/js/main.js`. Il sito è statico, quindi l'invio delle email richiede un servizio esterno che riceva il modulo (con il CV allegato) e lo inoltri a `risorseumane@bancaifigest.it` e, se è scelta L&B Partners SpA, anche a `recruiting@lbpartners.it` (campo `destinatari`). Finché `CAREERS_FORM_ENDPOINT` in `tools/build.py` è vuoto, il modulo segnala che l'invio non è ancora attivo.
+Il modulo di candidatura (`lavora-con-noi.html`) è validato in `assets/js/main.js`. Il sito è statico, quindi l'invio delle email richiede un servizio esterno che riceva il modulo (con il CV allegato) e lo inoltri a `recruiting@bancaifigest.it` oppure, se è scelta L&B Partners SpA, solo a `recruiting@lbpartners.it` (campo `destinatari`). Finché `CAREERS_FORM_ENDPOINT` in `tools/build.py` è vuoto, il modulo segnala che l'invio non è ancora attivo.

@@ -29,6 +29,7 @@ NAV = [
         "children": [
             ("Chi Siamo", "chi-siamo.html"),
             ("Dati e Documenti Societari", "governance.html"),
+            ("Il Management", "il-management.html"),
             ("Informazioni", "info-prodotti.html"),
             ("Sostenibilità", "sostenibilita.html"),
             ("Area Soci", "area-soci.html"),
@@ -51,14 +52,14 @@ NAV = [
     },
     {
         "label": "Prodotti e Servizi",
-        "href": "gestioni-patrimoniali.html",  # la voce apre la prima pagina della sezione
+        "href": "consulenza-e-servizi-di-investimento.html",  # la voce apre la prima pagina della sezione
         "children": [
-            ("Gestioni Patrimoniali", "gestioni-patrimoniali.html"),
-            ("Consulenza e Servizi d'Investimento", "investimenti-e-risparmio.html"),
+            ("Consulenza e Servizi d'Investimento", "consulenza-e-servizi-di-investimento.html"),
             ("Servizi Bancari", "servizi-bancari.html"),
             ("Prodotti Assicurativi", "prodotti-assicurativi.html"),
             ("Wealth Management", "wealth-management.html"),
             ("Richiedi il tuo POS", "richiedi-pos.html"),
+            ("Finanza Strutturata", "finanza-strutturata.html"),
         ],
     },
 ]
@@ -589,8 +590,8 @@ add(
     + cards(
         [
             ("Private Banking", "Un banker dedicato, un conto corrente progettato per esigenze complesse, e un'interlocuzione diretta con la direzione su ogni decisione importante", "il-gruppo.html#private-banking"),
-            ("Gestioni Patrimoniali", "Oltre 30 linee di gestione attiva, costruite per profilo di rischio e orizzonte. La nostra priorità: proteggere il capitale e generare valore nel tempo", "gestioni-patrimoniali.html"),
-            ("Consulenza", "Raccomandazioni personalizzate su tutti i principali strumenti finanziari, con la libertà di scegliere e la trasparenza di chi non vende prodotti propri", "investimenti-e-risparmio.html#consulenza-evoluta"),
+            ("Gestioni Patrimoniali", "Oltre 30 linee di gestione attiva, costruite per profilo di rischio e orizzonte. La nostra priorità: proteggere il capitale e generare valore nel tempo", "consulenza-e-servizi-di-investimento.html#gestioni-patrimoniali"),
+            ("Consulenza", "Raccomandazioni personalizzate su tutti i principali strumenti finanziari, con la libertà di scegliere e la trasparenza di chi non vende prodotti propri", "consulenza-e-servizi-di-investimento.html#consulenza-evoluta"),
             ("Family Office", "Patrimonio personale, familiare, professionale: una visione d'insieme, con soluzioni di pianificazione successoria, fiscale e immobiliare", "wealth-management.html"),
             ("Corporate Finance", "Con L&amp;B Partners affianchiamo imprenditori e PMI in operazioni di M&amp;A, capital raising e ristrutturazione del capitale. Una sola banca, dal patrimonio all'azienda", "il-gruppo.html#corporate-investment-banking"),
             ("Fundstore", "La nostra piattaforma per investire in oltre 8.000 fondi, con commissioni trasparenti e un approccio costruito sull'autonomia dell'investitore informato", "https://www.fundstore.it", True),
@@ -608,6 +609,7 @@ add(
     "private banking gestioni patrimoniali consulenza family office corporate finance fundstore apple pay nexi carta",
 )
 
+COMING_SOON = "<p>Questa sezione è in arrivo</p>"
 LOREM = "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>"  # TODO: testo definitivo
 
 # Layout "prodotti" (come https://www.lbcapitalsgr.it/prodotti/) ----------------
@@ -702,7 +704,7 @@ add(
 )
 
 add(
-    "investimenti-e-risparmio.html",
+    "consulenza-e-servizi-di-investimento.html",
     "Consulenza e Servizi d'Investimento",
     "Soluzioni costruite sugli obiettivi della nostra clientela.",
     hero("Consulenza e Servizi d'Investimento", "Soluzioni costruite sugli obiettivi della nostra clientela")
@@ -727,7 +729,7 @@ add(
             ]),
         ]),
     )
-    + category("trading", "table", "Trading e Negoziazione Titoli", muted=True),
+    + category("trading", "table", "Trading e Negoziazione Titoli", COMING_SOON, muted=True),
     "gestioni patrimoniali consulenza evoluta pir pac trading negoziazione titoli asset management",
 )
 
@@ -779,8 +781,6 @@ def placeholder_blocks(prefix, cta=True, images=True):
         block("Lorem ipsum", body), media_first=True, sid="blocco-2"
     )
 
-COMING_SOON = "<p>Questa sezione è in arrivo</p>"
-
 add(
     "collocamento.html",
     "Collocamento",
@@ -794,20 +794,6 @@ add(
     "assicurazione vita cnp club deal fia certificati polizze ivass rui",
 )
 
-add(
-    "gestioni-patrimoniali.html",
-    "Gestioni Patrimoniali",
-    "Gestioni Patrimoniali Banca Ifigest.",
-    hero("Gestioni Patrimoniali")
-    # TODO: testi definitivi
-    + category("blocco-1", "album", "Lorem ipsum", LOREM)
-    + category("blocco-2", "future", "Lorem ipsum", LOREM, muted=True, extra=centered_cta("Richiedi una consulenza", "contatti.html")),
-    "gestioni patrimoniali linee di gestione",
-)
-
-add("prodotti-assicurativi.html", "Prodotti Assicurativi", "Prodotti assicurativi Banca Ifigest.", hero("Prodotti Assicurativi") + placeholder_blocks("prodotti-assicurativi"), "assicurazioni polizze")
-add("richiedi-pos.html", "Richiedi il tuo POS", "Richiedi il POS di Banca Ifigest per la tua attività.", hero("Richiedi il tuo POS") + placeholder_blocks("richiedi-pos"), "pos esercenti pagamenti")
-add("finanza-strutturata.html", "Finanza Strutturata", "Finanza strutturata Banca Ifigest.", hero("Finanza Strutturata") + placeholder_blocks("finanza-strutturata"), "project finance acquisition finance")
 add("lombard-loans.html", "Lombard Loans", "Lombard Loans Banca Ifigest.", hero("Lombard Loans") + placeholder_blocks("lombard-loans"), "finanziamento garantito")
 add("debt-advisory.html", "Debt Advisory", "Debt Advisory Banca Ifigest.", hero("Debt Advisory") + placeholder_blocks("debt-advisory"), "struttura finanziaria")
 
@@ -964,7 +950,7 @@ add(
     + text_section(
         block(
             "Filosofia di Gestione",
-            "<p>Da sempre, la filosofia di gestione di Banca Ifigest si caratterizza per elementi distintivi quali, l’indipendenza di giudizio negli investimenti, la continua valutazione dei mercati e la dinamicità nelle decisioni di allocazione dei capitali.</p>"
+            "<p>Da sempre, la filosofia di gestione di Banca Ifigest si caratterizza per elementi distintivi, quali l’indipendenza di giudizio negli investimenti, la continua valutazione dei mercati e la dinamicità nelle decisioni di allocazione dei capitali.</p>"
             "<p>Il nostro approccio, basato su principi di prudenza, controllo del rischio, qualità e ricerca di soluzioni adatte alle esigenze del Cliente, mira a proteggere i portafogli ed a creare valore nel lungo termine, cercando costantemente di cogliere opportunità di investimento.</p>",
         )
         + block(
@@ -1256,6 +1242,40 @@ add(
     "trasparenza guide pratiche fogli informativi fid antiusura reclami sedi di esecuzione rts 28 psd2 tpp kpi schede prodotto mifid collocamento acf fea firma elettronica",
 )
 
+# Il Management -------------------------------------------------------------
+MANAGEMENT = [
+    ("Giovanni Bizzarri", "Presidente"),
+    ("Flavio Di Terlizzi", "Amministratore Delegato"),
+    ("Sabina Barbarisi", "Consigliere"),
+    ("Davide Pelloso", "Consigliere"),
+    ("Enrico Algieri", "Consigliere"),
+    ("Rita Pelagotti", "Consigliere"),
+    ("Tommaso Nizzi", "Consigliere"),
+    ("Roberto De Miranda", "Consigliere"),
+    ("Francesca Bogoni", "Consigliere"),
+]
+management_items = "".join(
+    f'<li class="tm-person"><span class="tm-person-name">{name}</span><span class="tm-person-role">{role}</span></li>'
+    for name, role in MANAGEMENT
+)
+add(
+    "il-management.html",
+    "Il Management",
+    "Il Consiglio di Amministrazione di Banca Ifigest S.p.A.",
+    hero(
+        "Il Management",
+        "Il Consiglio di Amministrazione di Banca Ifigest S.p.A. è composto da professionisti dotati di un elevato know-how e di consolidate esperienze, sia a livello nazionale sia internazionale, nel mondo della finanza e del credito.",
+    )
+    + f"""
+<section class="uk-section tm-section-management" id="consiglio-di-amministrazione" aria-labelledby="cda-title">
+  <div class="uk-container uk-container-large">
+    <h2 id="cda-title" class="tm-section-title">Consiglio di Amministrazione</h2>
+    <ul class="tm-people uk-grid-medium uk-child-width-1-2@s uk-child-width-1-3@m" uk-grid>{management_items}</ul>
+  </div>
+</section>""",
+    "management consiglio di amministrazione cda presidente amministratore delegato consiglieri",
+)
+
 add(
     "sostenibilita.html",
     "Sostenibilità",
@@ -1458,6 +1478,72 @@ add(
     "disconoscimento pagamento operazioni non autorizzate rimborso modulo nexi carte",
 )
 
+# Prodotti Assicurativi (layout come Servizi Bancari; contenuti da bancaifigest.com/i-nostri-servizi/prodotti-assicurativi/)
+CNP_DOCS = [
+    ("CNP SELEZIONE FONDI – Set Informativo valido dal 01.07.2024", "https://bancaifigest.com/PDF/CNP/CNP-SELEZIONE-FONDI-01.07.2024.pdf"),
+    ("CNP EASYWAY Ed.2021 – Set Informativo valido dal 01.07.2024", "https://bancaifigest.com/PDF/CNP/CNP-EASYWAY-2021-01.07.2024.pdf"),
+    ("CNP PROTEZIONE AFFETTI – Set Informativo valido dal 01.01.2024", "https://www.bancaifigest.com/PDF/CNP/CNP-PROTEZIONE-AFFETTI-01.01.2024.pdf"),
+    ("CNP PROTEZIONE PROGETTI – Set Informativo valido dal 01.07.2024", "https://bancaifigest.com/PDF/CNP/CNP-PROTEZIONE-PROGETTI-01.07.2024.pdf"),
+    ("CNP FONDO PENSIONE APERTO – Set Informativo valido dal 01.01.2024", "https://bancaifigest.com/PDF/CNP/CNP-FONDO-PENSIONE-APERTO-01.01.2024.pdf"),
+]
+CNP_PAGE_TEXT = (
+    '<p>Banca Ifigest è iscritta nel RUI (il Registro Unico Assicurativo, tenuto dall’IVASS), alla Sezione D con il n. D000407542, gli estremi relativi all’iscrizione possono essere verificati consultando il Registro Unico degli Intermediari (RUI) sul <a href="https://www.ivass.it" target="_blank" rel="noopener">sito internet dell’IVASS</a>.</p>'
+    "<p>La Banca è soggetta alla vigilanza dell’IVASS e svolge attività di intermediazione assicurativa in forza di un contratto stipulato in esclusiva con la Società CNP Vita Assicura S.p.A., che le consente di distribuire i prodotti assicurativi dalla medesima proposti.</p>"
+    "<p>Il gruppo CNP Assurances, compagnia assicurativa dal 1850, vanta 6.500 dipendenti in tutto il mondo e 46 milioni di assicurati. Apprezzati dai mercati globali per il miglior rating ESG nel settore assicurativo (AAA fonte MSCI) ed un rating finanziario: Fitch A+, Standard &amp; Poor’s A+ e Moody’s A1.</p>"
+    "<p>L’Italia rappresenta un mercato strategico per il Gruppo, dove opera da oltre 20 anni ed è oggi il 5° player nel business Vita.</p>"
+)
+add(
+    "prodotti-assicurativi.html",
+    "Prodotti Assicurativi",
+    "Una polizza assicurativa consente di guardare con serenità al futuro, con soluzioni a capitale garantito o con diversificazione degli investimenti, con vantaggi fiscali e successori.",
+    hero(
+        "Prodotti Assicurativi",
+        "Una polizza assicurativa consente di guardare con serenità al futuro, con soluzioni a capitale garantito o con diversificazione degli investimenti, con vantaggi fiscali e successori.",
+    )
+    + category(
+        "cnp-vita-assicura", "lifesaver", "Prodotti assicurativi CNP Vita Assicura",
+        muted=True,
+        extra=f"""<div class="uk-grid-large uk-flex-middle" uk-grid>
+      <div class="uk-width-expand@m"><div class="tm-category-intro">{CNP_PAGE_TEXT}</div></div>
+      <div class="uk-width-1-3@m"><img class="tm-partner-logo" src="{asset('assets/img/cnp-vita.webp')}" width="1024" height="578" alt="CNP Vita Assicura" loading="lazy" decoding="async"></div>
+    </div>"""
+        + doc_group("Note informative", CNP_DOCS),
+    ),
+    "assicurazioni polizze cnp vita assicura ivass rui set informativo fondo pensione",
+)
+
+# Richiedi il tuo POS (layout come Servizi Bancari)
+POS_NEXI_URL = "https://www.nexi.it/shop/it/lp/connexi/connexibancaifigest"
+POS_PROPOSTE_URL = "https://bancaifigest.com/PDF/proposte/proposte.xlsx"
+add(
+    "richiedi-pos.html",
+    "Richiedi il tuo POS",
+    "Banca Ifigest si affianca a Nexi per proporre a Professionisti, piccole e medie Imprese nuove soluzioni tecnologiche e gestionali per l’incasso.",
+    hero(
+        "Richiedi il tuo POS",
+        "Banca Ifigest si affianca a Nexi per proporre a Professionisti, piccole e medie Imprese nuove soluzioni tecnologiche e gestionali per l’incasso, da scegliere in autonomia e piena libertà.",
+    )
+    + f"""
+<section class="uk-section tm-section-pos-cta">
+  <div class="uk-container uk-container-large">
+    <div class="tm-cta-pair">
+      <a class="uk-button uk-button-primary" href="{POS_NEXI_URL}" target="_blank" rel="noopener">Richiedi il tuo POS</a>
+      <a class="uk-button uk-button-default" href="{POS_PROPOSTE_URL}" download>Scopri le nostre proposte commerciali</a>
+    </div>
+  </div>
+</section>""",
+    "pos esercenti pagamenti nexi incasso professionisti imprese proposte commerciali",
+)
+
+# Finanza Strutturata (hero in arrivo)
+add(
+    "finanza-strutturata.html",
+    "Finanza Strutturata",
+    "Finanza Strutturata Banca Ifigest.",
+    hero("Finanza Strutturata") + text_section(block("Finanza Strutturata", COMING_SOON), sid="finanza-strutturata"),
+    "finanza strutturata project finance",
+)
+
 # Contatti -------------------------------------------------------------------
 # Pagina costruita come quella del riferimento: colonne con titolo a barra,
 # indirizzo e telefono, mappa Google; in fondo i dati societari.
@@ -1563,7 +1649,7 @@ add(
 # Search --------------------------------------------------------------------
 # Lavora con noi -------------------------------------------------------------
 # Destinatari: Risorse Umane sempre, L&B Partners in aggiunta solo se scelta come società.
-CAREERS_TO = "risorseumane@bancaifigest.it"
+CAREERS_TO = "recruiting@bancaifigest.it"
 CAREERS_TO_LBP = "recruiting@lbpartners.it"
 # Indirizzo del servizio che riceve il modulo e invia le email (vuoto = invio non ancora attivo).
 CAREERS_FORM_ENDPOINT = ""
@@ -1616,7 +1702,7 @@ def careers_form():
     return f"""
 <section class="uk-section tm-section-form">
   <div class="uk-container uk-container-large">
-    <p class="tm-form-intro">Invia la tua candidatura compilando il modulo di seguito.</p>
+    <p class="tm-form-intro">Invia la tua candidatura compilando il modulo di seguito.<br>Per richiedere informazioni o supporto, è possibile fare riferimento all'indirizzo: <a href="mailto:{CAREERS_TO}">{CAREERS_TO}</a></p>
     <form class="tm-form" id="tm-careers-form" novalidate data-endpoint="{CAREERS_FORM_ENDPOINT}" data-to="{CAREERS_TO}" data-to-lbp="{CAREERS_TO_LBP}">
       <div class="uk-grid-medium" uk-grid>{fields}</div>
       <div class="tm-form-actions">
