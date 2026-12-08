@@ -662,7 +662,7 @@ def pillars(items):
 
 def info_columns(items):
     """Colonne con titolo a pillola e descrizione (come gli elenchi prodotto). items: [(sottotitolo, descrizione)]"""
-    widths = {1: "uk-child-width-1-3@m", 2: "uk-child-width-1-2@m", 3: "uk-child-width-1-3@m", 4: "uk-child-width-1-2@s uk-child-width-1-4@l"}
+    widths = {1: "uk-child-width-1-2@m", 2: "uk-child-width-1-2@m", 3: "uk-child-width-1-3@m", 4: "uk-child-width-1-2@s uk-child-width-1-4@l"}
     cols = "".join(
         f'<div><h3 class="tm-products-title">{sub}</h3><p class="tm-info-text">{desc}</p></div>'
         for sub, desc in items
@@ -900,7 +900,7 @@ add(
     <h2 id="societa-title" class="tm-section-title">Le Società del Gruppo Bancario Ifigest</h2>
     <div class="uk-grid-small uk-child-width-1-2 uk-child-width-1-3@s uk-child-width-1-5@m" uk-grid>{group_logos}</div>
     <div class="tm-divisions-intro">
-      <h2 class="tm-section-title">Le Divisioni del Gruppo Bancario Ifigest</h2>
+      <h3 class="tm-divisions-title">Le Divisioni del Gruppo Bancario Ifigest</h3>
       <p>Quattro Divisioni integrate per accompagnare le decisioni patrimoniali e imprenditoriali. Un unico interlocutore, competenze specialistiche coordinate.</p>
     </div>
   </div>
