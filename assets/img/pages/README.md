@@ -15,9 +15,9 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 
 | File | Uso | Dimensioni consigliate |
 |---|---|---|
-| `servizi-bancari-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-| `servizi-bancari-hero-3x4.jpg` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
-| `servizi-bancari-hero-9x16.jpg` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
+| `servizi-bancari-hero.webp` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+| `servizi-bancari-hero-3x4.webp` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
+| `servizi-bancari-hero-9x16.webp` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
 
 ## Consulenza e Servizi d'Investimento (`consulenza-e-servizi-di-investimento.html`)
 
@@ -32,8 +32,8 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 | File | Uso | Dimensioni consigliate |
 |---|---|---|
 | `wealth-management-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-| `wealth-management-hero-3x4.jpg` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
-| `wealth-management-hero-9x16.jpg` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
+| `wealth-management-hero-3x4.webp` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
+| `wealth-management-hero-9x16.webp` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
 
 ## Collocamento (`collocamento.html`)
 
@@ -109,7 +109,7 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 
 | File | Uso | Dimensioni consigliate |
 |---|---|---|
-| `sostenibilita-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+| `sostenibilita-hero.webp` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
 | `sostenibilita-hero-3x4.webp` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
 | `sostenibilita-hero-9x16.webp` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
 
@@ -125,17 +125,17 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 
 | File | Uso | Dimensioni consigliate |
 |---|---|---|
-| `prodotti-assicurativi-hero.jpg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-| `prodotti-assicurativi-hero-3x4.jpg` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
-| `prodotti-assicurativi-hero-9x16.jpg` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
+| `prodotti-assicurativi-hero.webp` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+| `prodotti-assicurativi-hero-3x4.webp` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
+| `prodotti-assicurativi-hero-9x16.webp` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
 
 ## Richiedi il tuo POS (`richiedi-pos.html`)
 
 | File | Uso | Dimensioni consigliate |
 |---|---|---|
-| `richiedi-pos-hero.jpg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-| `richiedi-pos-hero-3x4.jpg` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
-| `richiedi-pos-hero-9x16.jpg` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
+| `richiedi-pos-hero.webp` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+| `richiedi-pos-hero-3x4.webp` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
+| `richiedi-pos-hero-9x16.webp` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
 
 ## Finanza Strutturata (`finanza-strutturata.html`)
 
