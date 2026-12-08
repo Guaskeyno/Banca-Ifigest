@@ -540,7 +540,35 @@ def add(slug, title, description, body, keywords=""):
         return f"{base}.{found[0] if found else 'jpg'}"
 
     body = re.sub(r"__IMG:([^_]*)__", name, body)
+    body = responsive_hero(body, page_name)
     PAGES.append((slug, title, description, body, keywords))
+
+
+# Testata in tre formati: <pagina>-hero.<ext> (16:9, desktop), <pagina>-hero-3x4.<ext> (tablet)
+# e <pagina>-hero-9x16.<ext> (smartphone), stesse soglie dei video. Le varianti mancanti usano il 16:9.
+HERO_VARIANTS = [("9x16", "(max-width: 639px)"), ("3x4", "(max-width: 959px)")]
+
+
+def find_image(base):
+    found = [e for e in IMG_EXTS if (ROOT / f"{base}.{e}").exists()]
+    return f"{base}.{found[0]}" if found else ""
+
+
+def responsive_hero(body, page_name):
+    base = f"assets/img/pages/{page_name}-hero"
+    parts = []
+    for ratio, media in HERO_VARIANTS:
+        f = find_image(f"{base}-{ratio}")
+        if f:
+            parts.append(f'<source media="{media}" srcset="{asset(f)}">')
+    if not parts:
+        return body
+    return re.sub(
+        r'(<div class="tm-hero-media"><div class="tm-placeholder [^"]+">)(<img class="tm-photo" src="' + re.escape(base) + r'\.[^"]+"[^>]*>)',
+        lambda m: m.group(1) + "<picture>" + "".join(parts) + m.group(2) + "</picture>",
+        body,
+        count=1,
+    )
 
 
 # Home ----------------------------------------------------------------------
@@ -1750,6 +1778,8 @@ def text_of(html):
 
 IMAGE_SPECS = {
     "hero": ("Testata (hero), occupa lo schermo sotto l'header", "2880 × 1620 px (16:9)"),
+    "hero-3x4": ("Testata su tablet (fino a 959 px di larghezza)", "1375 × 1833 px (3:4, verticale)"),
+    "hero-9x16": ("Testata su smartphone (fino a 639 px di larghezza)", "846 × 1833 px (9:16, verticale)"),
     "promo": ("Banner promozionale", "1200 × 800 px (3:2), soggetto al centro"),
     "tm-placeholder-square": ("Blocco immagine + testo", "1312 × 1312 px (1:1)"),
     "tm-placeholder-square tm-placeholder-logo": ("Logo società del Gruppo (non viene ritagliato)", "800 × 800 px (1:1), sfondo bianco o trasparente"),
@@ -1770,9 +1800,14 @@ def write_image_manifest():
     for slug, title, *_ in PAGES:
         html = (ROOT / slug).read_text(encoding="utf-8")
         found = []
-        for m in re.finditer(r'<div class="(tm-hero-media|tm-split-media|tm-logo-media|tm-promo-media)">(?:<a [^>]*>)?<div class="tm-placeholder ([^"]+)"><img class="tm-photo" src="assets/img/pages/([^"]+)"', html):
+        for m in re.finditer(r'<div class="(tm-hero-media|tm-split-media|tm-logo-media|tm-promo-media)">(?:<a [^>]*>)?<div class="tm-placeholder ([^"]+)">(?:<picture>(?:<source [^>]*>)*)?<img class="tm-photo" src="assets/img/pages/([^"?]+)', html):
             kind = {"tm-hero-media": "hero", "tm-promo-media": "promo"}.get(m.group(1), m.group(2).strip())
             found.append((m.group(3), *IMAGE_SPECS[kind]))
+            if kind == "hero":
+                stem = m.group(3).rsplit(".", 1)[0]
+                for ratio in ("3x4", "9x16"):
+                    f = find_image(f"assets/img/pages/{stem}-{ratio}")
+                    found.append((f.split("/")[-1] if f else f"{stem}-{ratio}.jpg", *IMAGE_SPECS["hero-" + ratio]))
         if found:
             lines += [f"## {title} (`{slug}`)", "", "| File | Uso | Dimensioni consigliate |", "|---|---|---|"]
             lines += [f"| `{f}` | {use} | {size} |" for f, use, size in found]
