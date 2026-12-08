@@ -36,9 +36,10 @@ Poi apri http://localhost:8000.
 
 - Immagini: testate caricate in `assets/img/pages/`; i blocchi ancora senza immagine (compresi i 5 loghi del Gruppo) sono elencati in `assets/img/pages/README.md`. Estensioni accettate: `.jpg`, `.jpeg`, `.png`, `.svg`, `.webp`.
 - Link senza destinazione (`#`): documenti PDF, segnalazione interna whistleblowing, schede prodotto MIFID II.
-- Testo provvisorio (Lorem ipsum): Il Gruppo (introduzione); Collocamento (Club Deal, FIA, Certificati, Polizze); Gestioni Patrimoniali (due sezioni); due blocchi ciascuna su Asset Management, Global Capital Markets, Prodotti Assicurativi, Richiedi il tuo POS, Finanza Strutturata, Lombard Loans, Debt Advisory, Trasparenza, Dichiarazione di Accessibilità, Disconoscimento operazioni.
+- Testo provvisorio (Lorem ipsum): Collocamento (Club Deal, FIA, Certificati, Polizze); Gestioni Patrimoniali (due sezioni); due blocchi ciascuna su Prodotti Assicurativi, Richiedi il tuo POS, Finanza Strutturata, Lombard Loans, Debt Advisory.
+- Trasparenza, Dichiarazione di Accessibilità e Disconoscimento operazioni (link nel footer) riprendono i contenuti delle pagine corrispondenti di bancaifigest.com, con il layout di Whistleblowing.
 - Area Soci e Informazioni: i documenti puntano ai file su bancaifigest.com.
-- Private Banking, Corporate & Investment Banking, Asset Management e Global Capital Markets si aprono dai titoli delle sezioni di Il Gruppo; Finanza Strutturata, Lombard Loans e Debt Advisory dalla pagina Corporate & Investment Banking.
+- Le quattro Divisioni (Private Banking, Corporate & Investment Banking, Asset Management, Global Capital Markets) sono sezioni della pagina Il Gruppo, senza pagine dedicate. Finanza Strutturata, Lombard Loans e Debt Advisory restano online ma non sono collegate dal menu.
 
 ## Privacy Policy
 

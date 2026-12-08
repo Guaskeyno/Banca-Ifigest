@@ -11,12 +11,6 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 |---|---|---|
 | `home-apple-pay.jpg` | Banner promozionale | 1200 × 800 px (3:2), soggetto al centro |
 
-## Private Banking (`private-banking.html`)
-
-| File | Uso | Dimensioni consigliate |
-|---|---|---|
-| `private-banking-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-
 ## Servizi Bancari (`servizi-bancari.html`)
 
 | File | Uso | Dimensioni consigliate |
@@ -47,12 +41,6 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 |---|---|---|
 | `gestioni-patrimoniali-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
 
-## Corporate & Investment Banking (`investment-banking.html`)
-
-| File | Uso | Dimensioni consigliate |
-|---|---|---|
-| `investment-banking-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-
 ## Prodotti Assicurativi (`prodotti-assicurativi.html`)
 
 | File | Uso | Dimensioni consigliate |
@@ -68,22 +56,6 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 | `richiedi-pos-hero.jpg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
 | `richiedi-pos-blocco-1.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
 | `richiedi-pos-blocco-2.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-
-## Asset Management (`asset-management.html`)
-
-| File | Uso | Dimensioni consigliate |
-|---|---|---|
-| `asset-management-hero.jpg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-| `asset-management-blocco-1.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-| `asset-management-blocco-2.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-
-## Global Capital Markets (`global-capital-markets.html`)
-
-| File | Uso | Dimensioni consigliate |
-|---|---|---|
-| `global-capital-markets-hero.jpg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-| `global-capital-markets-blocco-1.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-| `global-capital-markets-blocco-2.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
 
 ## Finanza Strutturata (`finanza-strutturata.html`)
 
@@ -148,27 +120,6 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 | File | Uso | Dimensioni consigliate |
 |---|---|---|
 | `area-soci-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-
-## Trasparenza (`trasparenza.html`)
-
-| File | Uso | Dimensioni consigliate |
-|---|---|---|
-| `trasparenza-blocco-1.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-| `trasparenza-blocco-2.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-
-## Dichiarazione di Accessibilità (`dichiarazione-accessibilita.html`)
-
-| File | Uso | Dimensioni consigliate |
-|---|---|---|
-| `dichiarazione-accessibilita-blocco-1.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-| `dichiarazione-accessibilita-blocco-2.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-
-## Disconoscimento delle operazioni di pagamento (`disconoscimento-operazioni.html`)
-
-| File | Uso | Dimensioni consigliate |
-|---|---|---|
-| `disconoscimento-operazioni-blocco-1.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
-| `disconoscimento-operazioni-blocco-2.jpg` | Blocco immagine + testo | 1312 × 1312 px (1:1) |
 
 ## Contatti (`contatti.html`)
 

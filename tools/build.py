@@ -587,11 +587,11 @@ add(
 </section>"""
     + cards(
         [
-            ("Private Banking", "Un banker dedicato, un conto corrente progettato per esigenze complesse, e un'interlocuzione diretta con la direzione su ogni decisione importante", "private-banking.html"),
+            ("Private Banking", "Un banker dedicato, un conto corrente progettato per esigenze complesse, e un'interlocuzione diretta con la direzione su ogni decisione importante", "il-gruppo.html#private-banking"),
             ("Gestioni Patrimoniali", "Oltre 30 linee di gestione attiva, costruite per profilo di rischio e orizzonte. La nostra priorità: proteggere il capitale e generare valore nel tempo", "gestioni-patrimoniali.html"),
             ("Consulenza", "Raccomandazioni personalizzate su tutti i principali strumenti finanziari, con la libertà di scegliere e la trasparenza di chi non vende prodotti propri", "investimenti-e-risparmio.html#consulenza-evoluta"),
             ("Family Office", "Patrimonio personale, familiare, professionale: una visione d'insieme, con soluzioni di pianificazione successoria, fiscale e immobiliare", "wealth-management.html"),
-            ("Corporate Finance", "Con L&amp;B Partners affianchiamo imprenditori e PMI in operazioni di M&amp;A, capital raising e ristrutturazione del capitale. Una sola banca, dal patrimonio all'azienda", "investment-banking.html"),
+            ("Corporate Finance", "Con L&amp;B Partners affianchiamo imprenditori e PMI in operazioni di M&amp;A, capital raising e ristrutturazione del capitale. Una sola banca, dal patrimonio all'azienda", "il-gruppo.html#corporate-investment-banking"),
             ("Fundstore", "La nostra piattaforma per investire in oltre 8.000 fondi, con commissioni trasparenti e un approccio costruito sull'autonomia dell'investitore informato", "https://www.fundstore.it", True),
         ],
         " tm-section-cards-home",
@@ -609,24 +609,12 @@ add(
 
 LOREM = "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>"  # TODO: testo definitivo
 
-# Private Banking -----------------------------------------------------------
-add(
-    "private-banking.html",
-    "Private Banking",
-    "La competenza di un gestore dedicato, la libertà di una banca indipendente.",
-    hero("Private Banking", "La competenza di un gestore dedicato, la libertà di una banca indipendente")
-    + lead(
-        "<p>La nostra offerta è costruita attorno alle esigenze reali: dalla gestione del conto quotidiano alla pianificazione patrimoniale di lungo periodo, con soluzioni integrate per il privato, la famiglia e l'imprenditore.</p>",
-        "dark",
-    )
-    + text_section(block("Lorem ipsum", LOREM), sid="private-banking-intro"),  # TODO: testo definitivo
-)
-
 # Layout "prodotti" (come https://www.lbcapitalsgr.it/prodotti/) ----------------
 # Sezioni alternate bianco/grigio: icona + titolo, testo introduttivo, eventuali
 # pilastri numerati, elenchi prodotto con titolo a pillola e righe con bottone ">".
-def category(sid, icon, title, body="", muted=False, extra="", href=""):
+def category(sid, icon, title, body="", muted=False, extra="", href="", subtitle=""):
     intro = f'<div class="tm-category-intro">{body}</div>' if body else ""
+    sub = f'<p class="tm-category-subtitle">{subtitle}</p>' if subtitle else ""
     if href:  # titolo cliccabile verso la pagina dedicata
         title = f'<a class="tm-category-link" href="{href}">{title}<span uk-icon="icon: arrow-right"></span></a>'
 
@@ -634,7 +622,7 @@ def category(sid, icon, title, body="", muted=False, extra="", href=""):
 <section class="uk-section tm-category{' tm-category-muted' if muted else ''}" id="{sid}">
   <div class="uk-container uk-container-large">
     <div class="tm-category-head"><span class="tm-category-icon" uk-icon="icon: {icon}; ratio: 1.6"></span><h2 class="tm-category-title">{title}</h2></div>
-    {intro}{extra}
+    {sub}{intro}{extra}
   </div>
 </section>"""
 
@@ -814,39 +802,30 @@ add(
     "gestioni patrimoniali linee di gestione",
 )
 
-# Investment Banking --------------------------------------------------------
-add(
-    "investment-banking.html",
-    "Corporate & Investment Banking",
-    "Soluzioni finanziarie specializzate per imprese, professionisti e istituzioni.",
-    hero("Corporate &amp; Investment Banking", "Soluzioni finanziarie specializzate per imprese, professionisti e istituzioni")
-    + lead(
-        "<p>Affianchiamo imprese, professionisti e investitori istituzionali con un'offerta di finanza strutturata, finanziamenti su misura e advisory strategico. Un partner bancario indipendente, capace di combinare competenza tecnica e relazioni di lungo termine.</p>",
-        "dark",
-    )
-    + cards(
-        [
-            ("Finanza Strutturata", "Operazioni di finanza strutturata su misura: project finance, acquisition finance, cartolarizzazioni e cessione del credito d'imposta", "finanza-strutturata.html"),
-            ("Lombard Loans", "Finanziamento garantito dal nostro portfolio: liquidità immediata senza liquidare gli investimenti, mantenendo intatta la strategia di investimento.", "lombard-loans.html"),
-            ("Debt Advisory", "Supporto a imprese e imprenditori nell'ottimizzazione della struttura finanziaria, nella negoziazione con il sistema bancario e nella ricerca di strumenti alternativi.", "debt-advisory.html"),
-        ]
-    ),
-    "business imprese finanza strutturata lombard debt advisory",
-)
 add("prodotti-assicurativi.html", "Prodotti Assicurativi", "Prodotti assicurativi Banca Ifigest.", hero("Prodotti Assicurativi") + placeholder_blocks("prodotti-assicurativi"), "assicurazioni polizze")
 add("richiedi-pos.html", "Richiedi il tuo POS", "Richiedi il POS di Banca Ifigest per la tua attività.", hero("Richiedi il tuo POS") + placeholder_blocks("richiedi-pos"), "pos esercenti pagamenti")
-add("asset-management.html", "Asset Management", "Asset Management del Gruppo Bancario Ifigest.", hero("Asset Management") + placeholder_blocks("asset-management"), "asset management l&b capital sgr fondi ucits fia")
-add("global-capital-markets.html", "Global Capital Markets", "Global Capital Markets del Gruppo Bancario Ifigest.", hero("Global Capital Markets") + placeholder_blocks("global-capital-markets"), "global capital markets tesoreria alm liquidità portafoglio")
 add("finanza-strutturata.html", "Finanza Strutturata", "Finanza strutturata Banca Ifigest.", hero("Finanza Strutturata") + placeholder_blocks("finanza-strutturata"), "project finance acquisition finance")
 add("lombard-loans.html", "Lombard Loans", "Lombard Loans Banca Ifigest.", hero("Lombard Loans") + placeholder_blocks("lombard-loans"), "finanziamento garantito")
 add("debt-advisory.html", "Debt Advisory", "Debt Advisory Banca Ifigest.", hero("Debt Advisory") + placeholder_blocks("debt-advisory"), "struttura finanziaria")
 
 # Il Gruppo -----------------------------------------------------------------
 TIMELINE = [
-    ("1987", "Fondazione di Banca Ifigest in Firenze"),
-    ("2001", "Autorizzazione della Banca d'Italia all'esercizio dei servizi bancari e di investimento"),
-    ("2005", "Apertura delle filiali nelle principali piazze italiane: Milano, Torino, Roma, Prato, Genova, Santa Croce sull'Arno."),
-    ("2012", "Costituzione di Sevian Fiduciaria, lancio di Fundstore e costituzione di Soprarno SGR, completando il Gruppo Bancario."),
+    ("1987", "Fondazione di Banca Ifigest in Firenze; nasce Fidia Mobiliare S.p.A."),
+    ("1991", "Acquisizione di Ifigest Fiduciaria SIM, con licenza di gestione di portafogli individuali di investimento"),
+    ("1992", "Acquisizione partecipazione nella società fiduciaria Sevian"),
+    ("2000", "Nascita di Fundstore"),
+    ("2001", "Ifigest Fiduciaria Sim diventa Banca Ifigest, con autorizzazione della Banca d'Italia all'esercizio dei servizi bancari e di investimento"),
+    ("2004", "Costituzione del Gruppo Bancario Ifigest; Nascita di L&amp;B Partners SpA"),
+    ("2005", "Apertura di filiali di Banca Ifigest nelle principali piazze italiane: Milano, Torino, Roma, Prato, Genova, Santa Croce sull'Arno"),
+    ("2006", "Primo project finance di L&amp;B Partners SpA"),
+    ("2007", "Nascita di Soprarno SGR"),
+    ("2009", "Acquisizione di Omnia SIM"),
+    ("2013", "Apertura di filiali di Banca Ifigest a Torino e Genova"),
+    ("2016", "Assunzione del ruolo di Outsourcer di servizi per Banca Consulia SpA da parte di Banca Ifigest"),
+    ("2018", "Acquisizione del 100% della Soc. Immobiliare Mozzon da parte di Banca Ifigest"),
+    ("2022", "Acquisizione del 100% di Soprarno SGR SpA da parte di Banca Ifigest"),
+    ("2024", "Nascita del Gruppo Bancario Ifigest con L&amp;B Partners SpA"),
+    ("2025", "Nascita di L&amp;B Capital SGR dalla fusione di Soprarno SGR con MIP SGR; Apertura del desk generalista di L&amp;B Partners SpA"),
 ]
 timeline_items = "".join(
     f'<li class="uk-width-1-1 uk-width-1-3@m uk-flex"><div class="tm-timeline-item uk-width-1-1"><h3 class="tm-timeline-year">{y}</h3><p>{t}</p></div></li>'
@@ -914,17 +893,22 @@ add(
     "Il Gruppo",
     "Gruppo Bancario Ifigest: un nuovo movimento finanziario.",
     hero("Gruppo Bancario Ifigest", "Un nuovo movimento finanziario", video="gruppo-ifigest")
-    + lead(LOREM, "dark")  # TODO: testo definitivo
+    + lead("<p>Il Gruppo Bancario Ifigest: un ecosistema di società specializzate al servizio di imprenditori, famiglie e investitori</p>", "dark")
     + f"""
 <section class="uk-section tm-section-logos" id="societa" aria-labelledby="societa-title">
   <div class="uk-container uk-container-large">
     <h2 id="societa-title" class="tm-section-title">Le Società del Gruppo Bancario Ifigest</h2>
     <div class="uk-grid-small uk-child-width-1-2 uk-child-width-1-3@s uk-child-width-1-5@m" uk-grid>{group_logos}</div>
+    <div class="tm-divisions-intro">
+      <h2 class="tm-section-title">Le Divisioni del Gruppo Bancario Ifigest</h2>
+      <p>Quattro Divisioni integrate per accompagnare le decisioni patrimoniali e imprenditoriali. Un unico interlocutore, competenze specialistiche coordinate.</p>
+    </div>
   </div>
 </section>"""
     # Le aree di attività del Gruppo (layout come la pagina Prodotti del riferimento)
     + category(
-        "private-banking", "users", "PRIVATE BANKING", muted=True, href="private-banking.html",
+        "private-banking", "users", "PRIVATE BANKING", muted=True,
+        subtitle="Gestione, protezione e valorizzazione del patrimonio familiare",
         extra=info_columns([
             ("<strong>Banca Ifigest</strong>", "Rete di 82 Private Banker per la gestione patrimoniale, consulenza ad alto contatto e conservazione intergenerazionale del capitale"),
             ("<strong>Fundstore</strong>", "Canale nativo digitale e marketplace in architettura aperta che agisce come motore di Digital Banking a servizio del segmento retail/self-directed e IFA"),
@@ -932,29 +916,30 @@ add(
         ]),
     )
     + category(
-        "corporate-investment-banking", "world", "CORPORATE &amp; INVESTMENT BANKING (CIB)", href="investment-banking.html",
+        "corporate-investment-banking", "world", "CORPORATE &amp; INVESTMENT BANKING (CIB)",
+        subtitle="Advisory e soluzioni finanziarie per le operazioni e la crescita dell'impresa",
         extra=info_columns([
-            ("<strong>L&amp;B Partners SpA</strong>", "Boutique di Financial Advisory per servizi alle imprese (M&amp;A, Debt Advisory, Valuations) e Project Finance"),
-            ("<strong>Club Deal</strong>", "Veicoli d'investimento e strutturazione di operazioni in Private Equity / Venture riservate a clienti HNWI e famiglie imprenditoriali"),
-            ("<strong>Finanza Strutturata (O&amp;D)</strong>", "Soluzioni di finanziamento su misura, Project Finance e origination/distribuzione sul mercato"),
+            ("<strong>L&amp;B Partners SpA</strong>", "Società di consulenza finanziaria indipendente per servizi a imprese, imprenditori e investitori (M&amp;A, Debt Advisory, Valuation), con specializzazione storica nei settori dell'energia e delle infrastrutture a cui si affianca una crescente presenza nel mid-market"),
+            ("<strong>Finanza Strutturata e Loans Agency di Banca Ifigest</strong>", "Credito su misura per la crescita e gli investimenti delle imprese, costruito insieme all'imprenditore sulle esigenze di ogni operazione"),
         ]),
     )
     + category(
-        "asset-management", "album", "ASSET MANAGEMENT", muted=True, href="asset-management.html",
+        "asset-management", "album", "ASSET MANAGEMENT", muted=True,
+        subtitle="Soluzioni di investimento tradizionali e nei private markets",
         extra=info_columns([
-            ("<strong>L&amp;B Capital SGR SpA</strong>", "La Società di Gestione del Risparmio del Gruppo, nata dall'unione di Soprarno SGR e MIP SGR"),
+            ("<strong>L&amp;B Capital SGR SpA</strong>", "La Società di Gestione del Risparmio del Gruppo nata dall'unione di Soprarno SGR e MIP SGR: fondi armonizzati e alternativi gestiti da una squadra di professionisti di grande esperienza, in una SGR indipendente e premiata da ITQF"),
             ("<strong>Gamma Prodotti</strong>", "Gestione di Fondi Comuni UCITS (azionari, obbligazionari, flessibili), Fondi Alternativi FIA (Italian Renewable Resources) e linee di gestione per la Rete"),
         ]),
     )
     + category(
-        "global-capital-markets", "database", "GLOBAL CAPITAL MARKETS", href="global-capital-markets.html",
+        "global-capital-markets", "database", "GLOBAL CAPITAL MARKETS (GCM)",
+        subtitle="Gestione del capitale, della liquidità e del funding del Gruppo",
         extra=info_columns([
-            ("<strong>Banca Ifigest</strong>", "Gestione integrata dell'Asset &amp; Liability Management del Gruppo"),
-            ("<strong>Operatività</strong>", "Ottimizzazione della liquidità di bilancio, gestione del portafoglio titoli di proprietà, copertura dei rischi finanziari e stabilizzazione del margine d'interesse"),
+            ("<strong>Banca Ifigest</strong>", "Tesoreria, mercati e gestione dei rischi della Banca: accesso ai mercati italiani ed esteri per privati e imprese, coperture su tassi e cambi per le imprese clienti, solidità e liquidità a tutela del patrimonio dei clienti."),
         ]),
     )
     + timeline_section(),
-    "gruppo bancario sevian fundstore soprarno sgr storia 1987 private banking corporate investment banking cib asset management global capital markets l&b partners l&b capital club deal",
+    "gruppo bancario sevian fundstore soprarno sgr storia 1987 private banking corporate investment banking cib asset management global capital markets l&b partners l&b capital finanza strutturata loans agency tesoreria",
 )
 
 add(
@@ -1358,9 +1343,120 @@ add(
 )
 
 # Footer pages --------------------------------------------------------------
-add("trasparenza.html", "Trasparenza", "Trasparenza Banca Ifigest.", hero("Trasparenza", image=False) + placeholder_blocks("trasparenza", cta=False), "trasparenza")
-add("dichiarazione-accessibilita.html", "Dichiarazione di Accessibilità", "Dichiarazione di accessibilità del sito Banca Ifigest.", hero("Dichiarazione di Accessibilità", image=False) + placeholder_blocks("accessibilita", cta=False), "accessibilità")
-add("disconoscimento-operazioni.html", "Disconoscimento delle operazioni di pagamento", "Disconoscimento delle operazioni di pagamento.", hero("Disconoscimento delle operazioni di pagamento", image=False) + placeholder_blocks("disconoscimento", cta=False), "disconoscimento pagamento")
+# Trasparenza: contenuti di bancaifigest.com/informazioni-e-link-utili/ (layout come Whistleblowing)
+add(
+    "trasparenza.html",
+    "Trasparenza",
+    "Informazioni e link utili: trasparenza, reclami, sedi di esecuzione, PSD2, schede prodotto, collocamento, ACF e FEA.",
+    hero("Trasparenza", "Informazioni e link utili", image=False)
+    + lead("<p>Informazioni normative e regolamentari relative ai prodotti e servizi offerti da Banca Ifigest: guide pratiche, fogli informativi, reclami, sedi di esecuzione, PSD2, schede prodotto, collocamento, ACF e FEA.</p>", "dark")
+    + f"""
+<section class="uk-section tm-section-docs">
+  <div class="uk-container uk-container-large">
+    {INFO_HTML}
+  </div>
+</section>""",
+    "trasparenza guide pratiche fogli informativi fid antiusura reclami sedi di esecuzione psd2 schede prodotto collocamento acf fea",
+)
+
+# Dichiarazione di accessibilità: contenuti di bancaifigest.com/dichiarazione-di-accessibilita/
+add(
+    "dichiarazione-accessibilita.html",
+    "Dichiarazione di Accessibilità",
+    "Dichiarazione di accessibilità del sito Banca Ifigest.",
+    hero("Dichiarazione di Accessibilità", "Banca Ifigest Spa si impegna a rendere il proprio sito web accessibile", image=False)
+    + lead(
+        "<p>Banca Ifigest Spa si impegna a rendere il proprio sito web accessibile, conformemente alla legge 9 gennaio 2004, n. 4. e alla Direttiva (UE) 2019/882 del Parlamento Europeo e del Consiglio del 17 aprile 2019 sui requisiti di accessibilità dei prodotti e dei servizi (European Accessibility Act). La presente dichiarazione di accessibilità si applica a https://bancaifigest.com/ La presente dichiarazione è stata redatta il 16/07/2025.</p>",
+        "dark",
+    )
+    + f"""
+<section class="uk-section">
+  <div class="uk-container uk-container-large">
+    <div class="uk-grid-large uk-child-width-1-2@m" uk-grid>
+      <div>
+        {block("Informazioni sul sito", "<p>Il sito web è stato pubblicato in data: Dicembre 2026.</p><p>Sono stati effettuati test di usabilità: No.</p><p>Il CMS utilizzato è: WordPress</p>")}
+        {block("Informazioni sulla struttura", "<p>Il numero di dipendenti con disabilità presenti in azienda è 8.</p>")}
+        {block("Obiettivi di accessibilità", "<p>L’azienda indica i seguenti obiettivi di accessibilità per l’anno 2025 e 2026:</p>" + link_list(["Adeguamento delle segnalazioni raccolte a seguito del presente monitoraggio.", "Verifica di un nuovo campione di pagine entro giugno 2026.", "Miglioramento dell’accessibilità dei documenti PDF.", "Adozione di linee guida e buone pratiche per la produzione dei nuovi contenuti in conformità ai requisiti di accessibilità."]))}
+        {block("Standard di riferimento", "<p>La valutazione è stata effettuata con una metodologia di verifica a campione.</p>" + link_list(["Norma europea EN 301 549 Requisiti di accessibilità per prodotti e servizi ICT UNI EN 301549.", "Linee guida per l’accessibilità dei contenuti Web (WCAG) 2.2."]))}
+        {block("Stato di conformità", "<p>Questo sito web è conforme ai requisiti previsti dall’allegato A alla norma UNI EN 301549 in ragione dei casi di non conformità e/o delle deroghe elencate di seguito.</p>")}
+      </div>
+      <div>
+        {block("Metodologia di verifica",
+            "<p>Valutazione manuale di un campione di pagine rappresentativo delle diverse modalità di pubblicazione delle informazioni sul sito web, ovvero:</p>"
+            + link_list(["Home page", "Contatti e sedi", "Servizi", "Dati societari", "Informazioni", "Schede prodotto"])
+            + "<p>Durante il test, sono stati usati i seguenti strumenti:</p>"
+            + link_list(["Google Chrome Desktop.", "Google Chrome Android (Samsung Galaxy S23).", "Firefox Desktop.", "Safari for macOS.", "Safari for iOS (iPhone 12 Pro).", "NVDA Screen Reader in combination with Firefox Desktop.", "JAWS Screen Reader in combination with Google Chrome Desktop.", "TALKBACK Screen Reader in combination with Google Chrome Android."])
+            + "<p>Laddove si fossero resi necessari strumenti di valutazione semi-automatica, sono stati utilizzati:</p>"
+            + link_list(["Color-pair Contrast Testing.", "Web Developer Toolbar.", "Visual ARIA.", "W3C HTML Validator.", "Safari for iOS (iPhone 12 Pro).", "NVDA Screen Reader in combination with Firefox Desktop.", "Google Lighthouse.", "MAUVE++."])
+            + "<p>A seguito dell’analisi, è stata condotta un’attività di aggiornamento tecnico e contenutistico del sito web, volta a risolvere le problematiche raccolte.</p>")}
+      </div>
+    </div>
+    <div class="tm-cta">
+      <h2 class="tm-cta-title">Modalità di invio delle segnalazioni</h2>
+      <div class="tm-cta-actions">
+        <a class="uk-button uk-button-default tm-button-light-outline" href="mailto:organizzazione@bancaifigest.it">Scrivi a organizzazione@bancaifigest.it</a>
+      </div>
+    </div>
+    <p class="tm-cta-note">Banca Ifigest Spa mette a disposizione l’indirizzo e-mail <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a> per notificare i casi di mancata conformità e per richiedere informazioni e contenuti che sono esclusi dall’ambito di applicazione della Direttiva. Il responsabile delle segnalazioni inoltrate dagli utenti è Giulia Susini. In caso di risposta insoddisfacente o di mancata risposta, nel termine di trenta giorni, alla notifica o alla richiesta, l’interessato può inoltrare una segnalazione utilizzando la modalità indicata nel sito istituzionale di AgID.</p>
+  </div>
+</section>""",
+    "accessibilità wcag en 301 549 agid segnalazioni",
+)
+
+# Disconoscimento operazioni: contenuti di bancaifigest.com/disconoscimento-operazioni/
+DISCONOSCIMENTO_MODULO = "https://bancaifigest.com/PDF/Disconoscimento/Modulo_Disconoscimento_IFIGEST_2026.pdf"
+add(
+    "disconoscimento-operazioni.html",
+    "Disconoscimento delle operazioni di pagamento",
+    "Come disconoscere un'operazione di pagamento non autorizzata o anomala.",
+    hero("Disconoscimento delle operazioni di pagamento", "Un processo chiaro e accessibile, garantendo sicurezza e trasparenza", image=False)
+    + lead(
+        "<p>Banca Ifigest S.p.A. offre un processo chiaro e accessibile per il disconoscimento delle operazioni di pagamento, garantendo sicurezza e trasparenza.</p>",
+        "dark",
+    )
+    + f"""
+<section class="uk-section">
+  <div class="uk-container uk-container-large">
+    <div class="uk-grid-large uk-child-width-1-2@m" uk-grid>
+      <div>
+        {block("Cos'è il disconoscimento di un'operazione?", "<p>Il disconoscimento è una procedura attraverso la quale un cliente segnala alla Banca un’operazione di pagamento che non ha autorizzato o che presenta anomalie, come addebiti duplicati o importi errati. Questo processo consente di avviare le verifiche necessarie ed eventualmente ottenere il rimborso dell’importo contestato.</p>")}
+        {block("Quando è opportuno disconoscere un'operazione?", "<p>È consigliabile procedere al disconoscimento in caso di:</p>" + link_list(["Operazioni non autorizzate rilevate sull’estratto conto", "Addebiti multipli per la stessa transazione", "Importi addebitati superiori a quelli autorizzati", "Transazioni effettuate con carte smarrite o rubate"]))}
+      </div>
+      <div>
+        {block("Come fare il disconoscimento", "<p>Per effettuare il disconoscimento delle operazioni di pagamento occorre effettuare quanto indicato negli step di seguito:</p>" + link_list([
+            f'<strong>Scarica il modulo</strong> dal seguente link: <a href="{DISCONOSCIMENTO_MODULO}" target="_blank" rel="noopener">Modulo di disconoscimento operazioni non riconosciute</a>',
+            "<strong>Compila il modulo</strong> in tutti i campi richiesti e firma in calce il modello",
+            "<strong>Allega i documenti</strong>: Allega il modello firmato, copia del documento di identità e codice fiscale ed eventuali prove a supporto dell’operazione (es, scontrini, e-mail di conferma, denuncia presentata presso le competenti autorità ecc)",
+            '<strong>Invia alla Banca</strong> tramite il canale email <a href="mailto:disconoscimento@bancaifigest.it">disconoscimento@bancaifigest.it</a>',
+        ]))}
+      </div>
+    </div>
+    <div class="tm-cta">
+      <h2 class="tm-cta-title">Avvia il disconoscimento</h2>
+      <div class="tm-cta-actions">
+        <a class="uk-button uk-button-default tm-button-light-outline" href="{DISCONOSCIMENTO_MODULO}" target="_blank" rel="noopener">Scarica il modulo</a>
+        <a class="tm-link-light" href="mailto:disconoscimento@bancaifigest.it">Invia a disconoscimento@bancaifigest.it <span uk-icon="icon: arrow-right"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="uk-section uk-padding-remove-top">
+  <div class="uk-container uk-container-large">
+    <h2 class="tm-section-title">E' importante sapere</h2>
+    <div class="uk-grid-large uk-child-width-1-2@m" uk-grid>
+      <div>
+        {block("Modalità e tempistiche di presentazione della denuncia", "<p>La Banca adotta un modello di gestione dei disconoscimenti che non prevede l’obbligo di presentazione della richiesta di disconoscimento con contestuale acquisizione della copia della denuncia alle Autorità competenti. La denuncia alle Autorità competenti può tuttavia assumere rilevanza nella conduzione delle valutazioni istruttorie sulle operazioni non autorizzate, in quanto contenente ulteriori dettagli informativi utili per contestualizzare i fatti su cui si basano le richieste di rimborso avanzate sulle operazioni oggetto di disconoscimento. La mancata acquisizione della copia della denuncia può pertanto condizionare l’esito della richiesta avanzata, con conseguente possibile facoltà per la Banca di avvalersi del diritto di ottenere la restituzione dell’importo originariamente rimborsato, laddove le valutazioni condotte anche sulle informazioni fornite attraverso il presente Modulo evidenzino che le operazioni di pagamento siano autenticate, correttamente registrate e contabilizzate e che non abbiano subito le conseguenze del malfunzionamento delle procedure necessarie per la sua esecuzione o di altri inconvenienti. In via generale, si raccomanda di procedere alla prima occasione utile alla presentazione della denuncia alle Autorità competenti, attesa l’importante rilevanza probatoria che tale documentazione assolve ad interesse del cliente nelle decisioni sul tema delle operazioni di pagamento non autorizzate presso le sedi giudiziali e stragiudiziali</p>", level="h3")}
+        {block("Tempistiche di restituzione delle somme disconosciute e relativi cut-off sui vari canali", "<p>La Banca procederà al riaccredito delle somme disconosciute entro la giornata operativa successiva a quella di ricezione del presente modulo, ricevuto completo nelle sue parti essenziali entro le ore 13:30, ripristinando il conto nello stato in cui si sarebbe trovato se l’operazione di pagamento non avesse avuto luogo ed assicurando che la data valuta dell’accredito non sia successiva a quella dell’addebito dell’importo. La Banca può tuttavia sospendere l’operazione di rimborso in caso di motivato sospetto di frode.</p>", level="h3")}
+      </div>
+      <div>
+        {block("Diritto della Banca di ottenimento della restituzione delle somme originariamente ristorate", "<p>La Banca ha il diritto di ottenere la restituzione dell’importo rimborsato, entro il termine di 120 giorni dalla data di presentazione della richiesta di rimborso da parte del Cliente, provvedendo al riaddebito delle somme sul conto e dandone comunicazione per iscritto, qualora, successivamente alla prima operazione di rimborso, sia dimostrato che le operazioni erano state correttamente autorizzate e non interessate da inconvenienti o malfunzionamenti tecnico-applicativi.</p>", level="h3")}
+        {block("Disconoscimento di operazioni effettuate tramite carta NEXI", '<p>Le carte di debito o di credito emesse da NEXI sono gestite da tale società con le modalità reperibili sul sito internet <a href="https://www.nexi.it" target="_blank" rel="noopener">www.nexi.it</a>; In caso di disconoscimento per operazioni avvenute su tali carte contattare NEXI ai seguenti recapiti:</p>' + link_list(['<strong>Dall’Italia:</strong> <a href="tel:800151616">800 151616</a>', '<strong>Dall’estero:</strong> <a href="tel:+390234980020">+39 0234980020</a>', '<strong>Da USA</strong>: <a href="tel:+18004736896">1800 473 6896</a>']), level="h3")}
+      </div>
+    </div>
+  </div>
+</section>""",
+    "disconoscimento pagamento operazioni non autorizzate rimborso modulo nexi carte",
+)
 
 # Contatti -------------------------------------------------------------------
 # Pagina costruita come quella del riferimento: colonne con titolo a barra,
