@@ -27,6 +27,7 @@ NAV = [
         "href": "chi-siamo.html",
         "overview": "Chi Siamo",  # etichetta della pagina principale nel menu mobile
         "children": [
+            ("Chi Siamo", "chi-siamo.html"),
             ("Dati e Documenti Societari", "governance.html"),
             ("Informazioni", "info-prodotti.html"),
             ("Sostenibilità", "sostenibilita.html"),
@@ -575,10 +576,10 @@ add(
     + """
 <section class="uk-section tm-section-intro">
   <div class="uk-container uk-container-large">
-    <h2 class="tm-intro-heading">Per noi il patrimonio è molto più di un numero: è il riflesso di una vita di scelte, di un'azienda costruita, di una famiglia da proteggere.</h2>
+    <h2 class="tm-intro-heading">Una banca privata e indipendente dal 1987</h2>
     <div class="tm-intro-text">
-      <p>Per questo da quasi quarant'anni lavoriamo nel modo opposto a come si è sviluppata gran parte della finanza italiana: <strong>niente call center, niente prodotti standardizzati, niente conflitti d'interesse</strong> legati a una casa madre.</p>
-      <p>Ogni cliente ha un private banker che lo conosce, a cui risponde personalmente, e che lo accompagna nelle sue decisioni patrimoniali. Questo è il Gruppo Bancario Ifigest: <strong>la solidità di un grande gruppo bancario, e la prossimità di un rapporto personale.</strong></p>
+      <p>Da sempre, la filosofia di gestione di Banca Ifigest si caratterizza per elementi distintivi, quali l’indipendenza di giudizio negli investimenti, la continua valutazione dei mercati e la dinamicità nelle decisioni di allocazione dei capitali.</p>
+      <p>Il nostro approccio, basato su principi di prudenza, controllo del rischio, qualità e ricerca di soluzioni adatte alle esigenze del Cliente, mira a proteggere i portafogli ed a creare valore nel lungo termine, cercando costantemente di cogliere opportunità di investimento.</p>
     </div>
     <div class="uk-text-center tm-intro-cta">
       <a class="uk-button uk-button-primary" href="il-gruppo.html">Scopri il Gruppo</a>
@@ -778,16 +779,18 @@ def placeholder_blocks(prefix, cta=True, images=True):
         block("Lorem ipsum", body), media_first=True, sid="blocco-2"
     )
 
+COMING_SOON = "<p>Questa sezione è in arrivo</p>"
+
 add(
     "collocamento.html",
     "Collocamento",
     "Guarda con serenità al futuro, con soluzioni a capitale garantito e diversificazione.",
     hero("Collocamento", "Guarda con serenità al futuro, con soluzioni a capitale garantito e diversificazione")
     + category("cnp-vita-assicura", "lifesaver", "CNP Vita Assicura", CNP)
-    + category("club-deal", "users", "Club Deal", LOREM, muted=True)
-    + category("fia", "database", "FIA", LOREM)
-    + category("certificati", "file-text", "Certificati", LOREM, muted=True)
-    + category("polizze", "file-edit", "Polizze", LOREM, extra=centered_cta("Richiedi una consulenza", "contatti.html")),
+    + category("club-deal", "users", "Club Deal", COMING_SOON, muted=True)
+    + category("fia", "database", "FIA", COMING_SOON)
+    + category("certificati", "file-text", "Certificati", COMING_SOON, muted=True)
+    + category("polizze", "file-edit", "Polizze", COMING_SOON, extra=centered_cta("Richiedi una consulenza", "contatti.html")),
     "assicurazione vita cnp club deal fia certificati polizze ivass rui",
 )
 
@@ -951,26 +954,23 @@ add(
     + """
 <section class="uk-section tm-section-two-col" id="chi-siamo">
   <div class="uk-container uk-container-large">
-    <div class="uk-grid-large uk-child-width-1-2@m" uk-grid>
-      <div>
-        <h2 class="tm-two-col-heading">Il Gruppo Bancario Ifigest è fondato su principi di trasparenza, indipendenza e orientamento al cliente, integrando competenze bancarie, fiduciarie e di gestione del risparmio.</h2>
-      </div>
-      <div class="tm-two-col-text">
-        <p>Banca Ifigest è una banca privata e indipendente con sede a Firenze, iscritta all'Albo delle Banche al Num. 5485 e all'Albo dei Gruppi Bancari al num. 3185. Aderente al Fondo Interbancario di tutela dei depositi e al Fondo Nazionale di Garanzia.</p>
-        <p>Intermediario autorizzato all'esercizio dei servizi bancari e di investimento di collocamento, ricezione e trasmissione di ordini, gestione individuale di portafoglio di investimento e consulenza in materia di investimenti dalla Banca d'Italia con delibera del 19 aprile 2001. Il Gruppo comprende Banca Ifigest S.p.A., Sevian Fiduciaria, Fundstore e Soprarno SGR.</p>
-      </div>
+    <div class="tm-two-col-text tm-chi-siamo-text">
+      <p>Banca Ifigest è una banca privata e indipendente, iscritta all'Albo delle Banche al Num. 5485 e all'Albo dei Gruppi Bancari al num. 3185. Aderente al Fondo Interbancario di tutela dei depositi e al Fondo Nazionale di Garanzia.</p>
+      <p>Con un azionariato diffuso composto da Soci appartenenti a importanti gruppi imprenditoriali e a storiche Famiglie, la Banca si caratterizza per l’autonomia gestionale, l’indipendenza di giudizio negli investimenti, la qualità del servizio, le condizioni e la competenza delle sue risorse.</p>
+      <p>Intermediario autorizzato all'esercizio dei servizi bancari e di investimento di collocamento, ricezione e trasmissione di ordini, gestione individuale di portafoglio di investimento e consulenza in materia di investimenti dalla Banca d'Italia con delibera del 19 aprile 2001.</p>
     </div>
   </div>
 </section>"""
     + text_section(
         block(
             "Filosofia di Gestione",
-            "<p>Banca Ifigest, da sempre caratterizzata da una ricerca del \"ritorno assoluto\", si pone come obiettivo primario la crescita dei capitali nel tempo e la tutela dell'investitore dal rischio di perdite. L'attività di gestione è focalizzata sulla ricerca della rivalutazione del capitale investito nel medio-lungo periodo, comparando costantemente il rapporto tra rischio e rendimento ed effettuando un continuo monitoraggio dell'andamento dei mercati.</p>"
-            "<p>Le gestioni patrimoniali di Banca Ifigest non replicano passivamente la struttura del benchmark, ma operano in modo attivo sulla base di strategie di investimento globali e diversificate, con ottimizzazione dei portafogli e utilizzo di tutti gli strumenti del mercato finanziario.</p>",
+            "<p>Da sempre, la filosofia di gestione di Banca Ifigest si caratterizza per elementi distintivi quali, l’indipendenza di giudizio negli investimenti, la continua valutazione dei mercati e la dinamicità nelle decisioni di allocazione dei capitali.</p>"
+            "<p>Il nostro approccio, basato su principi di prudenza, controllo del rischio, qualità e ricerca di soluzioni adatte alle esigenze del Cliente, mira a proteggere i portafogli ed a creare valore nel lungo termine, cercando costantemente di cogliere opportunità di investimento.</p>",
         )
         + block(
             "Architettura Aperta",
-            "<p>Banca Ifigest opera in un contesto di architettura aperta: la propria indipendenza da grandi gruppi finanziari consente di selezionare, senza condizionamenti, i migliori strumenti e le migliori soluzioni disponibili sul mercato per ogni esigenza del cliente. Dalla scelta dei fondi collocati tramite Fundstore alla selezione degli strumenti obbligazionari e azionari nelle gestioni patrimoniali, la preferenza va sempre al prodotto più adatto agli obiettivi del cliente.</p>",
+            "<p>Banca Ifigest, collaborando da sempre con i migliori Gestori italiani ed esteri, vanta una decennale esperienza nella selezione di prodotti di terzi.</p>"
+            "<p>Banca Ifigest propone un universo di oltre 8.000 fondi di investimento riferibili a tutte le principali Società di gestione, rigorosamente selezionate sulla base del principio di architettura aperta.</p>",
         ),
         sid="filosofia",
         extra=" tm-section-primary",

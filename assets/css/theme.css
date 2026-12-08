@@ -1216,3 +1216,4 @@ em { color: inherit; }
 @media (min-width: 960px) { .tm-divisions-intro { margin-top: 0; } .tm-divisions-title { font-size: 22px; } }
 .tm-block .tm-bullet-list a,
 .tm-block p a { text-decoration: underline; }
+.tm-chi-siamo-text { max-width: 900px; }
