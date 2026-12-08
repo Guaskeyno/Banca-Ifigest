@@ -77,9 +77,9 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 
 | File | Uso | Dimensioni consigliate |
 |---|---|---|
-| `chi-siamo-hero.jpeg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-| `chi-siamo-hero-3x4.jpg` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
-| `chi-siamo-hero-9x16.jpg` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
+| `chi-siamo-hero.webp` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+| `chi-siamo-hero-3x4.webp` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
+| `chi-siamo-hero-9x16.webp` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
 
 ## Dati e Documenti Societari (`governance.html`)
 
