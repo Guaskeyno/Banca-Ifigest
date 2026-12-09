@@ -486,7 +486,7 @@ em { color: inherit; }
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 40px;
   min-height: 320px;
   height: 100%;
@@ -499,21 +499,8 @@ em { color: inherit; }
 }
 @media (min-width: 960px) { .tm-card { aspect-ratio: 1 / 1; min-height: 0; } }
 
-/* barra verticale (motivo del riferimento) */
-.tm-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 32px;
-  width: 12px;
-  height: 0;
-  background: var(--ifg-primary);
-  transition: height 0.35s ease;
-}
 .tm-card:hover,
 .tm-card:focus { background: var(--ifg-primary-tint); color: var(--ifg-dark); text-decoration: none; }
-.tm-card:hover::before,
-.tm-card:focus::before { height: 96px; }
 
 .tm-card-title { margin: 0 0 8px; font-size: 22px; line-height: 1.4; }
 @media (min-width: 960px) { .tm-card-title { font-size: 24px; } }
@@ -523,6 +510,7 @@ em { color: inherit; }
 .tm-card-arrow {
   display: inline-block;
   align-self: flex-start;
+  margin-top: auto;
   padding: 0 16px;
   border: 1px solid transparent;
   border-radius: 500px;
