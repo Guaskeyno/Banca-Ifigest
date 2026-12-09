@@ -77,6 +77,21 @@ em { color: inherit; }
 ::selection { background: var(--ifg-primary); color: var(--ifg-white); }
 
 :focus-visible { outline: 2px solid var(--ifg-primary); outline-offset: 2px; }
+/* WCAG 2.4.7: su fondo scuro l'indicatore di focus diventa bianco */
+.tm-footer :focus-visible,
+.tm-section-primary :focus-visible,
+body:not(.tm-brand-banca) .uk-offcanvas-bar :focus-visible,
+body:not(.tm-brand-banca) .tm-header :focus-visible,
+body:not(.tm-brand-banca) .tm-header-mobile :focus-visible { outline-color: var(--ifg-white); }
+.tm-brand-banca .tm-section-primary :focus-visible { outline-color: var(--ifg-primary); }
+
+/* WCAG 2.4.11: il focus non finisce sotto l'intestazione fissa (80px mobile, 120px desktop) */
+html { scroll-padding-top: 96px; }
+@media (min-width: 960px) { html { scroll-padding-top: 136px; } }
+
+/* WCAG 1.4.10: a 320px parole e indirizzi lunghi vanno a capo invece di allargare la pagina */
+p, li, td, th, dd, dt, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+@media (max-width: 639px) { h1, h2, h3, h4, h5, h6 { hyphens: auto; } }
 
 .tm-skip-link {
   position: absolute;
@@ -397,7 +412,7 @@ em { color: inherit; }
 .tm-hero-heading {
   margin: 0;
   color: var(--ifg-white);
-  font-size: 34px;
+  font-size: clamp(24px, 8vw, 34px);
   line-height: 1.1;
   letter-spacing: 1px;
 }
@@ -1106,6 +1121,22 @@ em { color: inherit; }
 .tm-hero-media-video { background: var(--ifg-primary); }
 .tm-hero-video-banca-ifigest { background: var(--ifg-primary-tint); } /* colore del primo fotogramma */
 .tm-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* WCAG 2.2.2: comando pausa / riproduci dell'animazione */
+.tm-video-toggle {
+  position: absolute; top: 16px; right: 16px; z-index: 3;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--ifg-white); color: var(--ifg-dark); cursor: pointer;
+  box-shadow: 1px 3px 15px rgba(0, 59, 76, 0.2);
+}
+.tm-video-toggle[hidden] { display: none; }
+.tm-video-toggle svg { fill: currentColor; }
+.tm-video-toggle:hover { background: var(--ifg-primary-tint); }
+.tm-hero .tm-video-toggle:focus-visible { outline-color: var(--ifg-dark); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ifg-white); }
+.tm-video-toggle .tm-video-icon-play,
+.tm-video-toggle.is-paused .tm-video-icon-pause { display: none; }
+.tm-video-toggle.is-paused .tm-video-icon-play { display: block; }
+@media (min-width: 960px) { .tm-video-toggle { top: 24px; right: 24px; } }
 
 /* ==========================================================================
    MODULI (Lavora con noi)

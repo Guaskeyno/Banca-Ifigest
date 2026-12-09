@@ -48,3 +48,13 @@ Il testo di `privacy-policy.html` è copiato dalla privacy policy Iubenda di Ban
 ## Lavora con noi
 
 La pagina `lavora-con-noi.html` non ha più un modulo: le candidature si inviano via email a `risorseumane@bancaifigest.it` (costante `CAREERS_EMAIL` in `tools/build.py`). Il codice di validazione del vecchio modulo in `assets/js/main.js` è inattivo (si attiva solo se la pagina contiene `#tm-careers-form`).
+
+## Accessibilità
+
+La Dichiarazione di Accessibilità dichiara il sito "conforme" (WCAG 2.2 AA / UNI EN 301549). Per mantenerla vera:
+- indicatore di focus visibile anche su fondo scuro (`:focus-visible` in `assets/css/theme.css`);
+- nessuno scorrimento orizzontale a 320px di larghezza (parole e URL lunghi vanno a capo);
+- le animazioni hero oltre i 5 secondi hanno il pulsante pausa/riproduci (`.tm-video-toggle`);
+- i testi in un'altra lingua hanno l'attributo `lang` (es. il paragrafo PSD2 in inglese su Informazioni);
+- ogni immagine nuova ha un testo alternativo, ogni campo ha un'etichetta.
+L'indirizzo a cui si applica la dichiarazione è `ACCESSIBILITY_SITE_URL` in `tools/build.py`.

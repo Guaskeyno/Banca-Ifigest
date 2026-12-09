@@ -83,6 +83,30 @@
       .join('');
   }
 
+  /* Comando pausa / riproduci (WCAG 2.2.2): a fine animazione diventa "riproduci di nuovo" */
+  function initVideoToggle() {
+    Array.prototype.forEach.call(document.querySelectorAll('.tm-video-toggle'), function (btn) {
+      var video = btn.parentElement.querySelector('.tm-hero-video');
+      if (!video) return;
+      var sync = function () {
+        var paused = video.paused || video.ended;
+        btn.classList.toggle('is-paused', paused);
+        btn.setAttribute('aria-label', paused ? (video.ended || video.currentTime >= video.duration - 0.1 ? "Riproduci di nuovo l'animazione" : "Riproduci l'animazione") : "Metti in pausa l'animazione");
+      };
+      btn.addEventListener('click', function () {
+        if (video.paused || video.ended) {
+          if (video.ended || video.currentTime >= video.duration - 0.1) video.currentTime = 0;
+          video.play();
+        } else {
+          video.pause();
+        }
+      });
+      ['play', 'pause', 'ended', 'loadedmetadata', 'seeked'].forEach(function (e) { video.addEventListener(e, sync); });
+      btn.hidden = false;
+      sync();
+    });
+  }
+
   /* Animazione hero: con "riduci movimento" attivo mostra subito l'ultimo fotogramma */
   function initHeroVideo() {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -256,6 +280,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initHeroVideo();
+    initVideoToggle();
     initOffcanvasFocus();
     initSearchPage();
     initCareersForm();

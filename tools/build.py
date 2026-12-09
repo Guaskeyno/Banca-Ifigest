@@ -306,7 +306,12 @@ def hero_video(name):
         f'<source media="(max-width: 639px)" src="assets/video/{name}-9x16.mp4" type="video/mp4">'
         f'<source media="(max-width: 959px)" src="assets/video/{name}-3x4.mp4" type="video/mp4">'
         f'<source src="assets/video/{name}-16x9.mp4" type="video/mp4">'
-        "</video></div>"
+        "</video>"
+        # WCAG 2.2.2: l'animazione dura più di 5 secondi, quindi serve un comando per fermarla
+        '<button class="tm-video-toggle" type="button" aria-label="Metti in pausa l\'animazione" hidden>'
+        '<svg class="tm-video-icon-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>'
+        '<svg class="tm-video-icon-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2l10 6-10 6z"/></svg>'
+        "</button></div>"
     )
 
 
@@ -1231,7 +1236,7 @@ PSD2_TPP_HTML = (
     f"<p>Ai fini delle operazioni connesse alla PSD2 si mette a disposizione delle Terze Parti autorizzate un’interfaccia dedicata per la componente home banking (ad es. bonifici) (Cabel Industry SPA – PSD2 Portal). Per collegarsi al servizio, consultare la relativa documentazione tecnica e richiedere maggiori informazioni, è sufficiente accedere al sito {CABEL} e seguire le istruzioni riportate.</p>"
     f"<p>Per le specifiche tecniche degli standard API utilizzati è possibile consultare il sito {CABEL}.</p>"
     "<h3 class=\"tm-doc-group\">PSD2 – Payment Service Directive 2 (UE 2015/2366) [English version]</h3>"
-    f"<p>For PSD2 purposes, to connect to home banking services (i.e. SCT) a dedicated interface (Cabel Industry SPA – PSD2 Portal) is provided to authorized TPPs. To connect to such services, consult technical documentation and require more information please visit the website {CABEL} and follow the instructions.</p>"
+    f"<p lang=\"en\">For PSD2 purposes, to connect to home banking services (i.e. SCT) a dedicated interface (Cabel Industry SPA – PSD2 Portal) is provided to authorized TPPs. To connect to such services, consult technical documentation and require more information please visit the website {CABEL} and follow the instructions.</p>"
     f"<p>For API standard’s technical specifications, please visit the website {CABEL}.</p>"
     "</div>"
     + doc_accordion_html([("Statistiche trimestrali sulla disponibilità e le prestazioni dell’interfaccia", doc_list(INFO_KPI))])
@@ -1413,14 +1418,17 @@ add(
     "trasparenza guide pratiche fogli informativi fid antiusura reclami sedi di esecuzione psd2 schede prodotto collocamento acf fea",
 )
 
-# Dichiarazione di accessibilità: contenuti di bancaifigest.com/dichiarazione-di-accessibilita/
+# Dichiarazione di accessibilità: testo fornito dal team (9/12/2026), stato "conforme" dopo la verifica WCAG 2.2 AA.
+# Indirizzo a cui si applica: www.bancaifigest.it reindirizza a bancaifigest.com, quindi si usa .com.
+ACCESSIBILITY_SITE_URL = "https://bancaifigest.com/"
+AGID_DIFENSORE_URL = "https://www.agid.gov.it/it/agenzia/difensore-civico-per-il-digitale"
 add(
     "dichiarazione-accessibilita.html",
     "Dichiarazione di Accessibilità",
     "Dichiarazione di accessibilità del sito Banca Ifigest.",
     hero("Dichiarazione di Accessibilità", "Banca Ifigest Spa si impegna a rendere il proprio sito web accessibile", image=False)
     + lead(
-        "<p>Banca Ifigest Spa si impegna a rendere il proprio sito web accessibile, conformemente alla legge 9 gennaio 2004, n. 4. e alla Direttiva (UE) 2019/882 del Parlamento Europeo e del Consiglio del 17 aprile 2019 sui requisiti di accessibilità dei prodotti e dei servizi (European Accessibility Act). La presente dichiarazione di accessibilità si applica a https://bancaifigest.com/ La presente dichiarazione è stata redatta il 16/07/2025.</p>",
+        f"<p>Banca Ifigest Spa si impegna a rendere il proprio sito web accessibile, conformemente alla legge 9 gennaio 2004, n. 4. e alla Direttiva (UE) 2019/882 del Parlamento Europeo e del Consiglio del 17 aprile 2019 sui requisiti di accessibilità dei prodotti e dei servizi (European Accessibility Act). La presente dichiarazione di accessibilità si applica a <a href=\"{ACCESSIBILITY_SITE_URL}\">{ACCESSIBILITY_SITE_URL}</a>. La presente dichiarazione è stata redatta il 9/12/2026.</p>",
         "dark",
     )
     + f"""
@@ -1428,20 +1436,20 @@ add(
   <div class="uk-container uk-container-large">
     <div class="uk-grid-large uk-child-width-1-2@m" uk-grid>
       <div>
-        {block("Informazioni sul sito", "<p>Il sito web è stato pubblicato in data: Dicembre 2026.</p><p>Sono stati effettuati test di usabilità: No.</p><p>Il CMS utilizzato è: WordPress</p>")}
+        {block("Informazioni sul sito", "<p>Il sito web è stato pubblicato in data: Dicembre 2026.</p><p>Sono stati effettuati test di usabilità: No.</p>")}
         {block("Informazioni sulla struttura", "<p>Il numero di dipendenti con disabilità presenti in azienda è 8.</p>")}
-        {block("Obiettivi di accessibilità", "<p>L’azienda indica i seguenti obiettivi di accessibilità per l’anno 2025 e 2026:</p>" + link_list(["Adeguamento delle segnalazioni raccolte a seguito del presente monitoraggio.", "Verifica di un nuovo campione di pagine entro giugno 2026.", "Miglioramento dell’accessibilità dei documenti PDF.", "Adozione di linee guida e buone pratiche per la produzione dei nuovi contenuti in conformità ai requisiti di accessibilità."]))}
+        {block("Obiettivi di accessibilità", "<p>L’azienda indica i seguenti obiettivi di accessibilità per l’anno 2026 e 2027:</p>" + link_list(["Adeguamento delle segnalazioni raccolte a seguito del presente monitoraggio.", "Verifica di un nuovo campione di pagine entro giugno 2027.", "Miglioramento dell’accessibilità dei documenti PDF.", "Adozione di linee guida e buone pratiche per la produzione dei nuovi contenuti in conformità ai requisiti di accessibilità."]))}
         {block("Standard di riferimento", "<p>La valutazione è stata effettuata con una metodologia di verifica a campione.</p>" + link_list(["Norma europea EN 301 549 Requisiti di accessibilità per prodotti e servizi ICT UNI EN 301549.", "Linee guida per l’accessibilità dei contenuti Web (WCAG) 2.2."]))}
-        {block("Stato di conformità", "<p>Questo sito web è conforme ai requisiti previsti dall’allegato A alla norma UNI EN 301549 in ragione dei casi di non conformità e/o delle deroghe elencate di seguito.</p>")}
+        {block("Stato di conformità", "<p>Questo sito web è conforme ai requisiti previsti dall’allegato A alla norma UNI EN 301549.</p>")}
       </div>
       <div>
         {block("Metodologia di verifica",
             "<p>Valutazione manuale di un campione di pagine rappresentativo delle diverse modalità di pubblicazione delle informazioni sul sito web, ovvero:</p>"
-            + link_list(["Home page", "Contatti e sedi", "Servizi", "Dati societari", "Informazioni", "Schede prodotto"])
+            + link_list(["Home page", "Contatti", "Il Gruppo", "Dati e Documenti Societari", "Informazioni", "Schede prodotto (sezione della pagina Informazioni)"])
             + "<p>Durante il test, sono stati usati i seguenti strumenti:</p>"
             + link_list(["Google Chrome Desktop.", "Google Chrome Android (Samsung Galaxy S23).", "Firefox Desktop.", "Safari for macOS.", "Safari for iOS (iPhone 12 Pro).", "NVDA Screen Reader in combination with Firefox Desktop.", "JAWS Screen Reader in combination with Google Chrome Desktop.", "TALKBACK Screen Reader in combination with Google Chrome Android."])
             + "<p>Laddove si fossero resi necessari strumenti di valutazione semi-automatica, sono stati utilizzati:</p>"
-            + link_list(["Color-pair Contrast Testing.", "Web Developer Toolbar.", "Visual ARIA.", "W3C HTML Validator.", "Safari for iOS (iPhone 12 Pro).", "NVDA Screen Reader in combination with Firefox Desktop.", "Google Lighthouse.", "MAUVE++."])
+            + link_list(["Color-pair Contrast Testing.", "Web Developer Toolbar.", "Visual ARIA.", "W3C HTML Validator.", "Google Lighthouse.", "MAUVE++."])
             + "<p>A seguito dell’analisi, è stata condotta un’attività di aggiornamento tecnico e contenutistico del sito web, volta a risolvere le problematiche raccolte.</p>")}
       </div>
     </div>
@@ -1451,7 +1459,7 @@ add(
         <a class="uk-button uk-button-default tm-button-light-outline" href="mailto:organizzazione@bancaifigest.it">Scrivi a organizzazione@bancaifigest.it</a>
       </div>
     </div>
-    <p class="tm-cta-note">Banca Ifigest Spa mette a disposizione l’indirizzo e-mail <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a> per notificare i casi di mancata conformità e per richiedere informazioni e contenuti che sono esclusi dall’ambito di applicazione della Direttiva. Il responsabile delle segnalazioni inoltrate dagli utenti è Giulia Susini. In caso di risposta insoddisfacente o di mancata risposta, nel termine di trenta giorni, alla notifica o alla richiesta, l’interessato può inoltrare una segnalazione utilizzando la modalità indicata nel sito istituzionale di AgID.</p>
+    <p class="tm-cta-note">Banca Ifigest Spa mette a disposizione l’indirizzo e-mail <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a> per notificare i casi di mancata conformità e per richiedere informazioni e contenuti che sono esclusi dall’ambito di applicazione della Direttiva. Il responsabile delle segnalazioni inoltrate dagli utenti è Giulia Susini. In caso di risposta insoddisfacente o di mancata risposta, nel termine di trenta giorni, alla notifica o alla richiesta, l’interessato può inoltrare una segnalazione utilizzando la modalità indicata nel <a href="{AGID_DIFENSORE_URL}" target="_blank" rel="noopener">sito istituzionale di AgID</a>.</p>
   </div>
 </section>""",
     "accessibilità wcag en 301 549 agid segnalazioni",
