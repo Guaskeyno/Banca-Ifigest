@@ -139,13 +139,13 @@ def logo(slug, where):
     """Logo per header ('desktop' | 'mobile') e footer: Banca Ifigest ovunque, Gruppo solo nella pagina Il Gruppo."""
     if is_banca(slug):
         if where == "footer":  # footer sempre scuro: versione bianca del logo
-            return '<img src="assets/img/logo-banca-ifigest-white.png" width="200" height="18" alt="Banca Ifigest" class="tm-footer-logo">'
+            return f'<img src="{asset("assets/img/logo-banca-ifigest-white.png")}" width="200" height="18" alt="Banca Ifigest" class="tm-footer-logo">'
         w = {"desktop": 240, "mobile": 190}[where]
-        return f'<img src="assets/img/logo-banca-ifigest.png" width="{w}" height="{round(w * 88 / 960)}" alt="Banca Ifigest">'
+        return f'<img src="{asset("assets/img/logo-banca-ifigest.png")}" width="{w}" height="{round(w * 88 / 960)}" alt="Banca Ifigest">'
     if where == "footer":
-        return f'<img src="assets/img/logo-ifigest-footer.svg" width="134" height="32" alt="{SITE} - Gruppo Bancario">'
+        return f'<img src="{asset("assets/img/logo-ifigest-footer.svg")}" width="134" height="32" alt="{SITE} - Gruppo Bancario">'
     w, h = (160, 64) if where == "desktop" else (120, 48)
-    return f'<img src="assets/img/logo-ifigest.svg" width="{w}" height="{h}" alt="{SITE} - Gruppo Bancario">'
+    return f'<img src="{asset("assets/img/logo-ifigest.svg")}" width="{w}" height="{h}" alt="{SITE} - Gruppo Bancario">'
 
 
 def nav_link(label, href, slug):
@@ -617,12 +617,12 @@ add(
 </section>"""
     + cards(
         [
-            ("Chi Siamo", "Una banca privata e indipendente dal 1987, specializzata nella gestione e valorizzazione dei patrimoni privati e istituzionali", "chi-siamo.html"),
-            ("Dati e Documenti Societari", "Dati societari, bilanci, governance e documenti ufficiali di Banca Ifigest, in un unico punto di consultazione", "governance.html"),
-            ("Il Management", "Il Consiglio di Amministrazione di Banca Ifigest: le persone che guidano la Banca e ne indirizzano la strategia", "il-management.html"),
+            ("Chi Siamo", "Una realtà indipendente, specializzata nella gestione e valorizzazione dei patrimoni privati e istituzionali", "chi-siamo.html"),
+            ("Dati e Documenti Societari", "Rigore e trasparenza", "governance.html"),
+            ("Il Management", "Il Consiglio di Amministrazione di Banca Ifigest S.p.A. è composto da professionisti dotati di un elevato know-how e di consolidate esperienze, sia a livello nazionale sia internazionale, nel mondo della finanza e del credito.", "il-management.html"),
             ("Informazioni", "Informazioni normative e regolamentari relative ai prodotti e servizi offerti da Banca Ifigest", "info-prodotti.html"),
-            ("Sostenibilità", "La sostenibilità come fattore di creazione di valore nel lungo periodo per clienti, azionisti e comunità", "sostenibilita.html"),
-            ("Area Soci", "Avvisi, documenti e informazioni sul capitale sociale riservati ai soci della Banca", "area-soci.html"),
+            ("Sostenibilità", "Crediamo nella sostenibilità come fattore di creazione di valore nel lungo periodo per clienti, azionisti e comunità", "sostenibilita.html"),
+            ("Area Soci", "Avvisi, documenti e informazioni sul capitale sociale", "area-soci.html"),
         ],
         " tm-section-cards-home",
     )
