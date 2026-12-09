@@ -51,7 +51,7 @@ La pagina `lavora-con-noi.html` non ha più un modulo: le candidature si inviano
 
 ## Accessibilità
 
-La Dichiarazione di Accessibilità dichiara il sito "conforme" (WCAG 2.2 AA / UNI EN 301549). Per mantenerla vera:
+La Dichiarazione di Accessibilità dichiara il sito "parzialmente conforme" (UNI EN 301549 / WCAG 2.2 AA): le pagine web rispettano i criteri, i PDF collegati non ancora. Quando i PDF saranno corretti, tornare a "conforme" e togliere il blocco "Contenuti non accessibili" in `tools/build.py`. Per le pagine web:
 - indicatore di focus visibile anche su fondo scuro (`:focus-visible` in `assets/css/theme.css`);
 - nessuno scorrimento orizzontale a 320px di larghezza (parole e URL lunghi vanno a capo);
 - le animazioni hero oltre i 5 secondi hanno il pulsante pausa/riproduci (`.tm-video-toggle`);

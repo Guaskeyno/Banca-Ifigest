@@ -1418,7 +1418,8 @@ add(
     "trasparenza guide pratiche fogli informativi fid antiusura reclami sedi di esecuzione psd2 schede prodotto collocamento acf fea",
 )
 
-# Dichiarazione di accessibilità: testo fornito dal team (9/12/2026), stato "conforme" dopo la verifica WCAG 2.2 AA.
+# Dichiarazione di accessibilità: testo fornito dal team (9/12/2026). Stato "parzialmente conforme" finché i PDF
+# collegati non sono accessibili (pagine web verificate WCAG 2.2 AA); poi tornare a "conforme" e togliere "Contenuti non accessibili".
 # Indirizzo a cui si applica: www.bancaifigest.it reindirizza a bancaifigest.com, quindi si usa .com.
 ACCESSIBILITY_SITE_URL = "https://bancaifigest.com/"
 AGID_DIFENSORE_URL = "https://www.agid.gov.it/it/agenzia/difensore-civico-per-il-digitale"
@@ -1440,7 +1441,11 @@ add(
         {block("Informazioni sulla struttura", "<p>Il numero di dipendenti con disabilità presenti in azienda è 8.</p>")}
         {block("Obiettivi di accessibilità", "<p>L’azienda indica i seguenti obiettivi di accessibilità per l’anno 2026 e 2027:</p>" + link_list(["Adeguamento delle segnalazioni raccolte a seguito del presente monitoraggio.", "Verifica di un nuovo campione di pagine entro giugno 2027.", "Miglioramento dell’accessibilità dei documenti PDF.", "Adozione di linee guida e buone pratiche per la produzione dei nuovi contenuti in conformità ai requisiti di accessibilità."]))}
         {block("Standard di riferimento", "<p>La valutazione è stata effettuata con una metodologia di verifica a campione.</p>" + link_list(["Norma europea EN 301 549 Requisiti di accessibilità per prodotti e servizi ICT UNI EN 301549.", "Linee guida per l’accessibilità dei contenuti Web (WCAG) 2.2."]))}
-        {block("Stato di conformità", "<p>Questo sito web è conforme ai requisiti previsti dall’allegato A alla norma UNI EN 301549.</p>")}
+        {block("Stato di conformità", "<p>Questo sito web è parzialmente conforme ai requisiti previsti dall’allegato A alla norma UNI EN 301549 in ragione dei casi di non conformità elencati di seguito.</p>")}
+        {block("Contenuti non accessibili", "<p>I contenuti di seguito elencati non sono accessibili per i seguenti motivi:</p>" + link_list([
+            "Documenti PDF: la maggior parte dei documenti PDF pubblicati (fogli informativi, guide, informative e documenti societari) non è ancora pienamente accessibile. In molti casi i documenti non sono strutturati con tag, non indicano la lingua o il titolo e le immagini sono prive di testo alternativo (criteri WCAG 1.1.1, 1.3.1, 2.4.2 e 3.1.1).",
+            "Alcuni fogli informativi relativi a prodotti di terzi e le guide “Strong Customer Authentication MiTO” sono scansioni prive di testo selezionabile e non sono leggibili dai lettori di schermo.",
+        ]) + '<p>Per ricevere il contenuto di questi documenti in un formato accessibile è possibile scrivere a <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a>.</p>')}
       </div>
       <div>
         {block("Metodologia di verifica",
