@@ -1126,6 +1126,9 @@ em { color: inherit; }
 :root { --ifg-error: #c62828; }
 
 .tm-form-intro { margin: 0 0 40px; font-size: 20px; line-height: 1.5; color: var(--ifg-dark); }
+.tm-careers-text { max-width: 900px; margin-bottom: 16px; }
+.tm-careers-text a { text-decoration: underline; overflow-wrap: anywhere; }
+.tm-footer-logo { width: 200px; max-width: 100%; height: auto; }
 .tm-form { max-width: 900px; }
 .tm-field { position: relative; }
 .tm-label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 700; color: var(--ifg-dark); }
@@ -1210,10 +1213,7 @@ em { color: inherit; }
 .tm-category-subtitle { margin: 0; font-size: 20px; line-height: 1.4; color: var(--ifg-primary); }
 @media (min-width: 960px) { .tm-category-subtitle { font-size: 22px; } }
 .tm-category-subtitle + .tm-info-columns { margin-top: 32px; }
-.tm-divisions-intro { margin-top: 8px; max-width: 900px; }
-.tm-divisions-title { margin: 0 0 8px; font-family: var(--ifg-font-body); font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--ifg-primary); }
-.tm-divisions-intro p { margin: 0; font-size: 17px; line-height: 1.6; }
-@media (min-width: 960px) { .tm-divisions-intro { margin-top: 0; } .tm-divisions-title { font-size: 22px; } }
+.tm-section-divisions .tm-lead { max-width: 900px; }
 .tm-block .tm-bullet-list a,
 .tm-block p a { text-decoration: underline; }
 .tm-chi-siamo-text { max-width: 900px; }

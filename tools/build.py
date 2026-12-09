@@ -139,7 +139,7 @@ def logo(slug, where):
     """Logo per header ('desktop' | 'mobile') e footer: Banca Ifigest ovunque, Gruppo solo nella pagina Il Gruppo."""
     if is_banca(slug):
         if where == "footer":  # footer sempre scuro: versione bianca del logo
-            return '<img src="assets/img/logo-banca-ifigest-white.png" width="200" height="18" alt="Banca Ifigest">'
+            return '<img src="assets/img/logo-banca-ifigest-white.png" width="200" height="18" alt="Banca Ifigest" class="tm-footer-logo">'
         w = {"desktop": 240, "mobile": 190}[where]
         return f'<img src="assets/img/logo-banca-ifigest.png" width="{w}" height="{round(w * 88 / 960)}" alt="Banca Ifigest">'
     if where == "footer":
@@ -617,12 +617,12 @@ add(
 </section>"""
     + cards(
         [
-            ("Private Banking", "Un banker dedicato, un conto corrente progettato per esigenze complesse, e un'interlocuzione diretta con la direzione su ogni decisione importante", "il-gruppo.html#private-banking"),
-            ("Gestioni Patrimoniali", "Oltre 30 linee di gestione attiva, costruite per profilo di rischio e orizzonte. La nostra priorità: proteggere il capitale e generare valore nel tempo", "consulenza-e-servizi-di-investimento.html#gestioni-patrimoniali"),
-            ("Consulenza", "Raccomandazioni personalizzate su tutti i principali strumenti finanziari, con la libertà di scegliere e la trasparenza di chi non vende prodotti propri", "consulenza-e-servizi-di-investimento.html#consulenza-evoluta"),
-            ("Family Office", "Patrimonio personale, familiare, professionale: una visione d'insieme, con soluzioni di pianificazione successoria, fiscale e immobiliare", "wealth-management.html"),
-            ("Corporate Finance", "Con L&amp;B Partners affianchiamo imprenditori e PMI in operazioni di M&amp;A, capital raising e ristrutturazione del capitale. Una sola banca, dal patrimonio all'azienda", "il-gruppo.html#corporate-investment-banking"),
-            ("Fundstore", "La nostra piattaforma per investire in oltre 8.000 fondi, con commissioni trasparenti e un approccio costruito sull'autonomia dell'investitore informato", "https://www.fundstore.it", True),
+            ("Chi Siamo", "Una banca privata e indipendente dal 1987, specializzata nella gestione e valorizzazione dei patrimoni privati e istituzionali", "chi-siamo.html"),
+            ("Dati e Documenti Societari", "Dati societari, bilanci, governance e documenti ufficiali di Banca Ifigest, in un unico punto di consultazione", "governance.html"),
+            ("Il Management", "Il Consiglio di Amministrazione di Banca Ifigest: le persone che guidano la Banca e ne indirizzano la strategia", "il-management.html"),
+            ("Informazioni", "Informazioni normative e regolamentari relative ai prodotti e servizi offerti da Banca Ifigest", "info-prodotti.html"),
+            ("Sostenibilità", "La sostenibilità come fattore di creazione di valore nel lungo periodo per clienti, azionisti e comunità", "sostenibilita.html"),
+            ("Area Soci", "Avvisi, documenti e informazioni sul capitale sociale riservati ai soci della Banca", "area-soci.html"),
         ],
         " tm-section-cards-home",
     )
@@ -884,7 +884,7 @@ def timeline_section():
 
 # Loghi delle società del Gruppo: (sito, nome) oppure None se il logo non ha link (sito corrente)
 GROUP_LOGOS = [
-    None,
+    ("chi-siamo.html", "Banca Ifigest - La Banca"),  # pagina interna: stessa scheda
     ("https://www.lbcapitalsgr.it/", "L&B Capital SGR"),
     ("https://lbpartners.it/", "L&B Partners"),
     None,  # Sevian Fiduciaria
@@ -896,10 +896,14 @@ def group_logo(i, link):
     media = placeholder("tm-placeholder-square tm-placeholder-logo", hint=f"logo-{i}")
     if link:
         url, name = link
-        media = (
-            f'<a class="tm-logo-link" href="{url}" target="_blank" rel="noopener" '
-            f'aria-label="{escape(name)} (si apre in una nuova scheda)">{media}</a>'
-        )
+        if url.startswith("http"):
+            media = (
+                f'<a class="tm-logo-link" href="{url}" target="_blank" rel="noopener" '
+                f'aria-label="{escape(name)} (si apre in una nuova scheda)">{media}</a>'
+            )
+        else:
+            media = f'<a class="tm-logo-link" href="{url}" aria-label="{escape(name)}">{media}</a>'
+
     return f'<div><div class="tm-logo-media">{media}</div></div>'
 
 
@@ -916,10 +920,12 @@ add(
   <div class="uk-container uk-container-large">
     <h2 id="societa-title" class="tm-section-title">Le Società del Gruppo Bancario Ifigest</h2>
     <div class="uk-grid-small uk-child-width-1-2 uk-child-width-1-3@s uk-child-width-1-5@m" uk-grid>{group_logos}</div>
-    <div class="tm-divisions-intro">
-      <h3 class="tm-divisions-title">Le Divisioni del Gruppo Bancario Ifigest</h3>
-      <p>Quattro Divisioni integrate per accompagnare le decisioni patrimoniali e imprenditoriali. Un unico interlocutore, competenze specialistiche coordinate.</p>
-    </div>
+  </div>
+</section>
+<section class="uk-section tm-section-primary tm-section-divisions" id="divisioni" aria-labelledby="divisioni-title">
+  <div class="uk-container uk-container-large">
+    <h2 id="divisioni-title" class="tm-section-title">Le Divisioni del Gruppo Bancario Ifigest</h2>
+    <div class="tm-lead"><p>Quattro Divisioni integrate per accompagnare le decisioni patrimoniali e imprenditoriali. Un unico interlocutore, competenze specialistiche coordinate.</p></div>
   </div>
 </section>"""
     # Le aree di attività del Gruppo (layout come la pagina Prodotti del riferimento)
@@ -1676,68 +1682,16 @@ add(
 
 # Search --------------------------------------------------------------------
 # Lavora con noi -------------------------------------------------------------
-# Destinatari: Risorse Umane sempre, L&B Partners in aggiunta solo se scelta come società.
-CAREERS_TO = "recruiting@bancaifigest.it"
-CAREERS_TO_LBP = "recruiting@lbpartners.it"
-# Indirizzo del servizio che riceve il modulo e invia le email (vuoto = invio non ancora attivo).
-CAREERS_FORM_ENDPOINT = ""
-CAREERS_COMPANIES = ["Banca Ifigest", "L&B Partners SpA", "L&B Capital SGR", "Altro (specificare)"]
-CAREERS_MESSAGE_MAX = 250
+CAREERS_EMAIL = "risorseumane@bancaifigest.it"
 
 
-def form_field(fid, label, control, width="1-1", hint=""):
-    hint_html = f'<p class="tm-field-hint" id="{fid}-hint">{hint}</p>' if hint else ""
-    return (
-        f'<div class="uk-width-{width}@s"><div class="tm-field" data-field="{fid}">'
-        f'<label class="tm-label" for="{fid}">{label}</label>{control}{hint_html}'
-        f'<p class="tm-field-error" id="{fid}-error" aria-live="polite"></p></div></div>'
-    )
-
-
-def careers_form():
-    def text(fid, kind="text", extra=""):
-        return f'<input class="uk-input tm-input" id="{fid}" name="{fid}" type="{kind}" required aria-describedby="{fid}-error"{extra}>'
-
-    options = "".join(f'<option value="{escape(c)}">{escape(c)}</option>' for c in CAREERS_COMPANIES)
-    cv = (
-        '<div class="tm-file" uk-form-custom="target: true">'
-        '<input id="cv" name="cv" type="file" accept="application/pdf,.pdf" required aria-describedby="cv-hint cv-error">'
-        '<input class="uk-input tm-input" type="text" placeholder="Nessun file selezionato" tabindex="-1" aria-hidden="true" readonly>'
-        '<span class="uk-button uk-button-default tm-file-button" aria-hidden="true"><span uk-icon="icon: upload; ratio: .9"></span> Scegli file</span>'
-        "</div>"
-    )
-    fields = "".join([
-        form_field("nome", "Nome", text("nome", extra=' autocomplete="given-name"'), "1-2"),
-        form_field("cognome", "Cognome", text("cognome", extra=' autocomplete="family-name"'), "1-2"),
-        form_field("email", "Email", text("email", "email", ' autocomplete="email" inputmode="email"'), "1-2"),
-        form_field("telefono", "Telefono", text("telefono", "tel", ' autocomplete="tel" inputmode="tel" placeholder="333 1234567"'), "1-2"),
-        form_field("cv", "Allega CV (max 5 MB, formato PDF)", cv, hint="Formato PDF, dimensione massima 5 MB"),
-        form_field("societa", "Seleziona la società per la quale si invia la candidatura",
-                   '<select class="uk-select tm-input" id="societa" name="societa" required aria-describedby="societa-error">'
-                   f'<option value="" selected disabled>Seleziona</option>{options}</select>'),
-        '<div class="uk-width-1-1" id="societa-altro-wrap" hidden>'
-        '<div class="tm-field" data-field="societa-altro"><label class="tm-label" for="societa-altro">Specificare la società</label>'
-        '<input class="uk-input tm-input" id="societa-altro" name="societa_altro" type="text" aria-describedby="societa-altro-error" disabled>'
-        '<p class="tm-field-error" id="societa-altro-error" aria-live="polite"></p></div></div>',
-        form_field("messaggio", "Messaggio (facoltativo)",
-                   f'<textarea class="uk-textarea tm-input" id="messaggio" name="messaggio" rows="5" maxlength="{CAREERS_MESSAGE_MAX}" aria-describedby="messaggio-hint messaggio-error"></textarea>',
-                   hint=f'<span id="messaggio-count">0</span>/{CAREERS_MESSAGE_MAX} caratteri'),
-        '<div class="uk-width-1-1"><div class="tm-field" data-field="privacy">'
-        '<label class="tm-check"><input class="uk-checkbox" id="privacy" name="privacy" type="checkbox" value="accettata" required aria-describedby="privacy-error">'
-        '<span>Ho letto e accetto la <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a></span></label>'
-        '<p class="tm-field-error" id="privacy-error" aria-live="polite"></p></div></div>',
-    ])
+def careers_text():
+    mail = f'<a href="mailto:{CAREERS_EMAIL}">{CAREERS_EMAIL}</a>'
     return f"""
 <section class="uk-section tm-section-form">
   <div class="uk-container uk-container-large">
-    <p class="tm-form-intro">Invia la tua candidatura compilando il modulo di seguito.<br>Per richiedere informazioni o supporto, è possibile fare riferimento all'indirizzo: <a href="mailto:{CAREERS_TO}">{CAREERS_TO}</a></p>
-    <form class="tm-form" id="tm-careers-form" novalidate data-endpoint="{CAREERS_FORM_ENDPOINT}" data-to="{CAREERS_TO}" data-to-lbp="{CAREERS_TO_LBP}">
-      <div class="uk-grid-medium" uk-grid>{fields}</div>
-      <div class="tm-form-actions">
-        <button class="uk-button uk-button-primary" type="submit">Invia</button>
-      </div>
-      <div class="tm-form-status" id="tm-form-status" role="status" aria-live="polite" hidden></div>
-    </form>
+    <p class="tm-form-intro tm-careers-text">Invia la tua candidatura inviando una mail all'indirizzo {mail}, allegando il tuo cv e specificando la società e/o la posizione specifica desiderata.</p>
+    <p class="tm-form-intro tm-careers-text">Per richiedere informazioni o supporto, è possibile fare riferimento all'indirizzo: {mail}.</p>
   </div>
 </section>"""
 
@@ -1746,7 +1700,7 @@ add(
     "lavora-con-noi.html",
     "Lavora con noi",
     "Costruiamo insieme il futuro del Gruppo Bancario Ifigest: invia la tua candidatura.",
-    hero("Lavora con noi", "Costruiamo insieme il futuro del Gruppo Bancario Ifigest") + careers_form(),
+    hero("Lavora con noi", "Costruiamo insieme il futuro del Gruppo Bancario Ifigest") + careers_text(),
     "lavora con noi candidatura cv carriere risorse umane offerte di lavoro",
 )
 

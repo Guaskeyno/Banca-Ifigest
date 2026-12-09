@@ -39,7 +39,7 @@ Poi apri http://localhost:8000.
 - Testo provvisorio (Lorem ipsum): Collocamento (Club Deal, FIA, Certificati, Polizze); Gestioni Patrimoniali (due sezioni); due blocchi ciascuna su Prodotti Assicurativi, Richiedi il tuo POS, Finanza Strutturata, Lombard Loans, Debt Advisory.
 - Trasparenza, Dichiarazione di Accessibilità e Disconoscimento operazioni (link nel footer) riprendono i contenuti delle pagine corrispondenti di bancaifigest.com, con il layout di Whistleblowing.
 - Area Soci e Informazioni: i documenti puntano ai file su bancaifigest.com.
-- Le quattro Divisioni (Private Banking, Corporate & Investment Banking, Asset Management, Global Capital Markets) sono sezioni della pagina Il Gruppo, senza pagine dedicate. Finanza Strutturata, Lombard Loans e Debt Advisory restano online ma non sono collegate dal menu.
+- Le quattro Divisioni (Private Banking, Corporate & Investment Banking, Asset Management, Global Capital Markets) sono sezioni della pagina Il Gruppo, senza pagine dedicate. Lombard Loans e Debt Advisory restano online ma non sono collegate dal menu.
 
 ## Privacy Policy
 
@@ -47,4 +47,4 @@ Il testo di `privacy-policy.html` è copiato dalla privacy policy Iubenda di Ban
 
 ## Lavora con noi
 
-Il modulo di candidatura (`lavora-con-noi.html`) è validato in `assets/js/main.js`. Il sito è statico, quindi l'invio delle email richiede un servizio esterno che riceva il modulo (con il CV allegato) e lo inoltri a `recruiting@bancaifigest.it` oppure, se è scelta L&B Partners SpA, solo a `recruiting@lbpartners.it` (campo `destinatari`). Finché `CAREERS_FORM_ENDPOINT` in `tools/build.py` è vuoto, il modulo segnala che l'invio non è ancora attivo.
+La pagina `lavora-con-noi.html` non ha più un modulo: le candidature si inviano via email a `risorseumane@bancaifigest.it` (costante `CAREERS_EMAIL` in `tools/build.py`). Il codice di validazione del vecchio modulo in `assets/js/main.js` è inattivo (si attiva solo se la pagina contiene `#tm-careers-form`).
