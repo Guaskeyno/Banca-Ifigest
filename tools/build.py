@@ -1429,7 +1429,7 @@ add(
     "Dichiarazione di accessibilità del sito Banca Ifigest.",
     hero("Dichiarazione di Accessibilità", "Banca Ifigest Spa si impegna a rendere il proprio sito web accessibile", image=False)
     + lead(
-        f"<p>Banca Ifigest Spa si impegna a rendere il proprio sito web accessibile, conformemente alla legge 9 gennaio 2004, n. 4. e alla Direttiva (UE) 2019/882 del Parlamento Europeo e del Consiglio del 17 aprile 2019 sui requisiti di accessibilità dei prodotti e dei servizi (European Accessibility Act). La presente dichiarazione di accessibilità si applica a <a href=\"{ACCESSIBILITY_SITE_URL}\">{ACCESSIBILITY_SITE_URL}</a>. La presente dichiarazione è stata redatta il 9/12/2026.</p>",
+        f"<p>Banca Ifigest Spa si impegna a rendere il proprio sito web accessibile, conformemente alla legge 9 gennaio 2004, n. 4. e alla Direttiva (UE) 2019/882 del Parlamento Europeo e del Consiglio del 17 aprile 2019 sui requisiti di accessibilità dei prodotti e dei servizi (Atto europeo sull’accessibilità). La presente dichiarazione di accessibilità si applica a <a href=\"{ACCESSIBILITY_SITE_URL}\">{ACCESSIBILITY_SITE_URL}</a>. La presente dichiarazione è stata redatta il 9/12/2026.</p>",
         "dark",
     )
     + f"""
@@ -1450,11 +1450,11 @@ add(
       <div>
         {block("Metodologia di verifica",
             "<p>Valutazione manuale di un campione di pagine rappresentativo delle diverse modalità di pubblicazione delle informazioni sul sito web, ovvero:</p>"
-            + link_list(["Home page", "Contatti", "Il Gruppo", "Dati e Documenti Societari", "Informazioni", "Schede prodotto (sezione della pagina Informazioni)"])
+            + link_list(["Pagina iniziale", "Contatti", "Il Gruppo", "Dati e Documenti Societari", "Informazioni", "Schede prodotto (sezione della pagina Informazioni)"])
             + "<p>Durante il test, sono stati usati i seguenti strumenti:</p>"
-            + link_list(["Google Chrome Desktop.", "Google Chrome Android (Samsung Galaxy S23).", "Firefox Desktop.", "Safari for macOS.", "Safari for iOS (iPhone 12 Pro).", "NVDA Screen Reader in combination with Firefox Desktop.", "JAWS Screen Reader in combination with Google Chrome Desktop.", "TALKBACK Screen Reader in combination with Google Chrome Android."])
+            + link_list(["Google Chrome per computer.", "Google Chrome per Android (Samsung Galaxy S23).", "Firefox per computer.", "Safari per macOS.", "Safari per iOS (iPhone 12 Pro).", "Lettore di schermo NVDA con Firefox per computer.", "Lettore di schermo JAWS con Google Chrome per computer.", "Lettore di schermo TalkBack con Google Chrome per Android."])
             + "<p>Laddove si fossero resi necessari strumenti di valutazione semi-automatica, sono stati utilizzati:</p>"
-            + link_list(["Color-pair Contrast Testing.", "Web Developer Toolbar.", "Visual ARIA.", "W3C HTML Validator.", "Google Lighthouse.", "MAUVE++."])
+            + link_list(["Strumenti di verifica del contrasto tra coppie di colori.", "Estensione Web Developer Toolbar.", "Visual ARIA.", "Validatore HTML del W3C.", "Google Lighthouse.", "MAUVE++."])
             + "<p>A seguito dell’analisi, è stata condotta un’attività di aggiornamento tecnico e contenutistico del sito web, volta a risolvere le problematiche raccolte.</p>")}
       </div>
     </div>
