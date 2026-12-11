@@ -760,7 +760,7 @@ def info_columns(items):
 def partner_logo(page_hint, url, name):
     """Logo cliccabile verso un sito esterno (file in assets/img/pages/<pagina>-logo-<nome>.*)."""
     return (
-        f'<a class="tm-partner-logo" href="{url}" target="_blank" rel="noopener" aria-label="{escape(name)} (si apre in una nuova scheda)">'
+        f'<a class="tm-logo-frame" href="{url}" target="_blank" rel="noopener" aria-label="{escape(name)} (si apre in una nuova scheda)">'
         f'<img src="__IMGSRC:{page_hint}__" alt="" width="200" height="200" loading="lazy"></a>'
     )
 
@@ -1617,52 +1617,26 @@ SITE_URL = "https://bancaifigest.it"
 # "Il Fornitore dichiara...": testo della Compliance (11/12/2026), riformulato in base alla verifica di accessibilità dello stesso giorno
 ACCESSIBILITY_SITE_URL = SITE_URL + "/"
 AGID_DIFENSORE_URL = "https://www.agid.gov.it/it/agenzia/difensore-civico-per-il-digitale"
+# Contenuto ridotto su richiesta del team (11/12/2026): solo la dichiarazione della Compliance, riformulata in base
+# alla verifica di accessibilità dell'11/12/2026, e l'elenco dei contenuti non accessibili.
 add(
     "dichiarazione-accessibilita.html",
     "Dichiarazione di Accessibilità",
     "Dichiarazione di accessibilità del sito Banca Ifigest.",
-    hero("Dichiarazione di Accessibilità", "Banca Ifigest Spa si impegna a rendere il proprio sito web accessibile", image=False)
+    hero("Dichiarazione di Accessibilità", image=False)
     + lead(
-        f"<p>Banca Ifigest Spa si impegna a rendere il proprio sito web accessibile, conformemente alla legge 9 gennaio 2004, n. 4. e alla Direttiva (UE) 2019/882 del Parlamento Europeo e del Consiglio del 17 aprile 2019 sui requisiti di accessibilità dei prodotti e dei servizi (Atto europeo sull’accessibilità). La presente dichiarazione di accessibilità si applica a <a href=\"{ACCESSIBILITY_SITE_URL}\">{ACCESSIBILITY_SITE_URL}</a>. La presente dichiarazione è stata redatta il 9/12/2026.</p>",
+        "<p>Il Fornitore dichiara che le pagine web del presente sito, pubblicato in data 15 dicembre 2026, sono conformi ai requisiti tecnici previsti dalle WCAG 2.1, livello AA, come verificato l’11 dicembre 2026 (la verifica ha incluso anche i criteri delle WCAG 2.2, livello AA). Il sito nel suo complesso è parzialmente conforme alla normativa vigente e applicabile in materia di accessibilità digitale, poiché la maggior parte dei documenti PDF scaricabili non soddisfa ancora tali requisiti, come indicato nella sezione “Contenuti non accessibili”.</p>",
         "dark",
     )
-    + f"""
-<section class="uk-section">
-  <div class="uk-container uk-container-large">
-    <div class="uk-grid-large uk-child-width-1-2@m" uk-grid>
-      <div>
-        {block("Informazioni sul sito", "<p>Il sito web è stato pubblicato in data: 15 dicembre 2026.</p><p>Sono stati effettuati test di usabilità: No.</p>"
-            + "<p>Il Fornitore dichiara che le pagine web del presente sito, pubblicato in data 15 dicembre 2026, sono conformi ai requisiti tecnici previsti dalle WCAG 2.1, livello AA, come verificato l’11 dicembre 2026 (la verifica ha incluso anche i criteri delle WCAG 2.2, livello AA). Il sito nel suo complesso è parzialmente conforme alla normativa vigente e applicabile in materia di accessibilità digitale, poiché la maggior parte dei documenti PDF scaricabili non soddisfa ancora tali requisiti, come indicato nella sezione “Contenuti non accessibili”.</p>")}
-        {block("Obiettivi di accessibilità", "<p>L’azienda indica i seguenti obiettivi di accessibilità per l’anno 2026 e 2027:</p>" + link_list(["Adeguamento delle segnalazioni raccolte a seguito del presente monitoraggio.", "Verifica di un nuovo campione di pagine entro giugno 2027.", "Miglioramento dell’accessibilità dei documenti PDF.", "Adozione di linee guida e buone pratiche per la produzione dei nuovi contenuti in conformità ai requisiti di accessibilità."]))}
-        {block("Standard di riferimento", "<p>La valutazione è stata effettuata con una metodologia di verifica a campione.</p>" + link_list(["Norma europea EN 301 549 Requisiti di accessibilità per prodotti e servizi ICT UNI EN 301549.", "Linee guida per l’accessibilità dei contenuti Web (WCAG) 2.2."]))}
-        {block("Stato di conformità", "<p>Questo sito web è parzialmente conforme ai requisiti previsti dall’allegato A alla norma UNI EN 301549 in ragione dei casi di non conformità elencati di seguito.</p>")}
-        {block("Contenuti non accessibili", "<p>I contenuti di seguito elencati non sono accessibili per i seguenti motivi:</p>" + link_list([
+    + text_section(
+        block("Contenuti non accessibili", "<p>I contenuti di seguito elencati non sono accessibili per i seguenti motivi:</p>" + link_list([
             "Documenti PDF: la maggior parte dei documenti PDF pubblicati (fogli informativi, guide, informative e documenti societari) non è ancora pienamente accessibile. In molti casi i documenti non sono strutturati con tag, non indicano la lingua o il titolo e le immagini sono prive di testo alternativo (criteri WCAG 1.1.1, 1.3.1, 2.4.2 e 3.1.1).",
-            "Alcuni fogli informativi relativi a prodotti di terzi e le guide “Strong Customer Authentication MiTO” sono scansioni prive di testo selezionabile e non sono leggibili dai lettori di schermo.",
+            "Alcuni fogli informativi relativi a prodotti di terzi, le guide “Strong Customer Authentication MiTO” e il documento “Patriot Act” sono scansioni prive di testo selezionabile e non sono leggibili dai lettori di schermo.",
         ]) + "<p>Non è stato possibile adeguare questi documenti prima della pubblicazione del nuovo sito: l’adeguamento è pianificato dopo la messa online.</p>"
-        + '<p>Nel frattempo, per ricevere il contenuto di questi documenti in un formato accessibile è possibile scrivere a <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a>.</p>')}
-      </div>
-      <div>
-        {block("Metodologia di verifica",
-            "<p>Valutazione manuale di un campione di pagine rappresentativo delle diverse modalità di pubblicazione delle informazioni sul sito web, ovvero:</p>"
-            + link_list(["Pagina iniziale", "Contatti", "Il Gruppo", "Dati e Documenti Societari", "Informazioni", "Schede prodotto (sezione della pagina Informazioni)"])
-            + "<p>Durante il test, sono stati usati i seguenti strumenti:</p>"
-            + link_list(["Google Chrome per computer.", "Google Chrome per Android (Samsung Galaxy S23).", "Firefox per computer.", "Safari per macOS.", "Safari per iOS (iPhone 12 Pro).", "Lettore di schermo NVDA con Firefox per computer.", "Lettore di schermo JAWS con Google Chrome per computer.", "Lettore di schermo TalkBack con Google Chrome per Android."])
-            + "<p>Laddove si fossero resi necessari strumenti di valutazione semi-automatica, sono stati utilizzati:</p>"
-            + link_list(["Strumenti di verifica del contrasto tra coppie di colori.", "Estensione Web Developer Toolbar.", "Visual ARIA.", "Validatore HTML del W3C.", "Google Lighthouse.", "MAUVE++."])
-            + "<p>A seguito dell’analisi, è stata condotta un’attività di aggiornamento tecnico e contenutistico del sito web, volta a risolvere le problematiche raccolte.</p>")}
-      </div>
-    </div>
-    <div class="tm-cta">
-      <h2 class="tm-cta-title">Modalità di invio delle segnalazioni</h2>
-      <div class="tm-cta-actions">
-        <a class="uk-button uk-button-default tm-button-light-outline" href="mailto:organizzazione@bancaifigest.it">Scrivi a organizzazione@bancaifigest.it</a>
-      </div>
-    </div>
-    <p class="tm-cta-note">Banca Ifigest SpA mette a disposizione l’indirizzo e-mail <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a> per notificare i casi di mancata conformità e per richiedere informazioni e contenuti che sono esclusi dall’ambito di applicazione della Direttiva. Il responsabile delle segnalazioni inoltrate dagli utenti è Giulia Susini. In caso di risposta insoddisfacente o di mancata risposta, nel termine di trenta giorni, alla notifica o alla richiesta, l’interessato può inoltrare una segnalazione utilizzando la modalità indicata nel <a href="{AGID_DIFENSORE_URL}" target="_blank" rel="noopener">sito istituzionale di AgID</a>.</p>
-  </div>
-</section>""",
-    "accessibilità wcag en 301 549 agid segnalazioni",
+        + '<p>Nel frattempo, per ricevere il contenuto di questi documenti in un formato accessibile è possibile scrivere a <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a>.</p>'),
+        sid="contenuti-non-accessibili",
+    ),
+    "accessibilità wcag en 301 549 contenuti non accessibili pdf",
 )
 
 # Disconoscimento operazioni: contenuti di bancaifigest.com/disconoscimento-operazioni/

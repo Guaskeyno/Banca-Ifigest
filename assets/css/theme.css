@@ -1267,8 +1267,8 @@ p, li, td, th, dd, dt, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
 .tm-data-table-years .tm-row-total td { font-weight: 700; }
 
 /* Logo partner cliccabile (es. Fundstore) e scheda società (es. Sevian) */
-.tm-partner-logo { display: inline-block; margin-top: 32px; border: 1px solid var(--ifg-line); background: var(--ifg-white); }
-.tm-partner-logo img,
+.tm-logo-frame { display: inline-flex; align-items: center; justify-content: center; width: 200px; height: 200px; box-sizing: border-box; padding: 20px; margin-top: 32px; border: 1px solid var(--ifg-line); background: var(--ifg-white); }
+.tm-logo-frame img,
 .tm-company-logo { display: block; width: 160px; height: 160px; object-fit: contain; }
 .tm-company-card { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-start; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--ifg-line); }
 .tm-company-logo { border: 1px solid var(--ifg-line); background: var(--ifg-white); }
