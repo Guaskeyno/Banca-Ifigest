@@ -1614,7 +1614,7 @@ add(
 # collegati non sono accessibili (pagine web verificate WCAG 2.2 AA); poi tornare a "conforme" e togliere "Contenuti non accessibili".
 # Indirizzo definitivo del sito: l'IT lo pubblicherà su bancaifigest.it (il .com resta il sito attuale).
 SITE_URL = "https://bancaifigest.it"
-# "Il Fornitore dichiara e garantisce...": testo fornito dalla Compliance (11/12/2026)
+# "Il Fornitore dichiara...": testo della Compliance (11/12/2026), riformulato in base alla verifica di accessibilità dello stesso giorno
 ACCESSIBILITY_SITE_URL = SITE_URL + "/"
 AGID_DIFENSORE_URL = "https://www.agid.gov.it/it/agenzia/difensore-civico-per-il-digitale"
 add(
@@ -1632,7 +1632,7 @@ add(
     <div class="uk-grid-large uk-child-width-1-2@m" uk-grid>
       <div>
         {block("Informazioni sul sito", "<p>Il sito web è stato pubblicato in data: 15 dicembre 2026.</p><p>Sono stati effettuati test di usabilità: No.</p>"
-            + "<p>Il Fornitore dichiara e garantisce che il presente sito web, pubblicato in data 15 dicembre 2026, è conforme alla normativa vigente e applicabile in materia di accessibilità digitale, con particolare riferimento ai requisiti tecnici previsti dalle WCAG 2.1, livello AA, e successive disposizioni applicabili.</p>")}
+            + "<p>Il Fornitore dichiara che le pagine web del presente sito, pubblicato in data 15 dicembre 2026, sono conformi ai requisiti tecnici previsti dalle WCAG 2.1, livello AA, come verificato l’11 dicembre 2026 (la verifica ha incluso anche i criteri delle WCAG 2.2, livello AA). Il sito nel suo complesso è parzialmente conforme alla normativa vigente e applicabile in materia di accessibilità digitale, poiché la maggior parte dei documenti PDF scaricabili non soddisfa ancora tali requisiti, come indicato nella sezione “Contenuti non accessibili”.</p>")}
         {block("Obiettivi di accessibilità", "<p>L’azienda indica i seguenti obiettivi di accessibilità per l’anno 2026 e 2027:</p>" + link_list(["Adeguamento delle segnalazioni raccolte a seguito del presente monitoraggio.", "Verifica di un nuovo campione di pagine entro giugno 2027.", "Miglioramento dell’accessibilità dei documenti PDF.", "Adozione di linee guida e buone pratiche per la produzione dei nuovi contenuti in conformità ai requisiti di accessibilità."]))}
         {block("Standard di riferimento", "<p>La valutazione è stata effettuata con una metodologia di verifica a campione.</p>" + link_list(["Norma europea EN 301 549 Requisiti di accessibilità per prodotti e servizi ICT UNI EN 301549.", "Linee guida per l’accessibilità dei contenuti Web (WCAG) 2.2."]))}
         {block("Stato di conformità", "<p>Questo sito web è parzialmente conforme ai requisiti previsti dall’allegato A alla norma UNI EN 301549 in ragione dei casi di non conformità elencati di seguito.</p>")}
