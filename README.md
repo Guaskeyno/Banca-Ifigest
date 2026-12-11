@@ -51,7 +51,7 @@ La pagina `lavora-con-noi.html` non ha più un modulo: le candidature si inviano
 
 ## Messa online (IT)
 
-Il sito è statico: basta copiare tutti i file (pagine `.html`, cartelle `assets/` e `documenti/`) nella radice del dominio **https://bancaifigest.it/**, su qualsiasi hosting. I collegamenti sono tutti relativi: non serve modificare nulla per il nuovo dominio. Assicurarsi che anche `www.bancaifigest.it` porti allo stesso sito.
+Il sito è statico: basta copiare le pagine `.html` e le cartelle `assets/` e `documenti/` nella radice del dominio **https://bancaifigest.it/**, su qualsiasi hosting. Le cartelle `tools/` e `content/` e questo README servono solo per modificare il sito e non vanno pubblicati. I collegamenti sono tutti relativi: non serve modificare nulla per il nuovo dominio. Assicurarsi che anche `www.bancaifigest.it` porti allo stesso sito.
 
 ## Link per le firme email
 
