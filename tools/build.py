@@ -1420,8 +1420,9 @@ add(
 
 # Dichiarazione di accessibilità: testo fornito dal team (9/12/2026). Stato "parzialmente conforme" finché i PDF
 # collegati non sono accessibili (pagine web verificate WCAG 2.2 AA); poi tornare a "conforme" e togliere "Contenuti non accessibili".
-# Indirizzo a cui si applica: www.bancaifigest.it reindirizza a bancaifigest.com, quindi si usa .com.
-ACCESSIBILITY_SITE_URL = "https://bancaifigest.com/"
+# Indirizzo definitivo del sito: l'IT lo pubblicherà su bancaifigest.it (il .com resta il sito attuale).
+SITE_URL = "https://bancaifigest.it"
+ACCESSIBILITY_SITE_URL = SITE_URL + "/"
 AGID_DIFENSORE_URL = "https://www.agid.gov.it/it/agenzia/difensore-civico-per-il-digitale"
 add(
     "dichiarazione-accessibilita.html",
@@ -1445,7 +1446,8 @@ add(
         {block("Contenuti non accessibili", "<p>I contenuti di seguito elencati non sono accessibili per i seguenti motivi:</p>" + link_list([
             "Documenti PDF: la maggior parte dei documenti PDF pubblicati (fogli informativi, guide, informative e documenti societari) non è ancora pienamente accessibile. In molti casi i documenti non sono strutturati con tag, non indicano la lingua o il titolo e le immagini sono prive di testo alternativo (criteri WCAG 1.1.1, 1.3.1, 2.4.2 e 3.1.1).",
             "Alcuni fogli informativi relativi a prodotti di terzi e le guide “Strong Customer Authentication MiTO” sono scansioni prive di testo selezionabile e non sono leggibili dai lettori di schermo.",
-        ]) + '<p>Per ricevere il contenuto di questi documenti in un formato accessibile è possibile scrivere a <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a>.</p>')}
+        ]) + "<p>Non è stato possibile adeguare questi documenti prima della pubblicazione del nuovo sito: l’adeguamento è pianificato dopo la messa online.</p>"
+        + '<p>Nel frattempo, per ricevere il contenuto di questi documenti in un formato accessibile è possibile scrivere a <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a>.</p>')}
       </div>
       <div>
         {block("Metodologia di verifica",

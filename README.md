@@ -49,6 +49,18 @@ Il testo di `privacy-policy.html` è copiato dalla privacy policy Iubenda di Ban
 
 La pagina `lavora-con-noi.html` non ha più un modulo: le candidature si inviano via email a `risorseumane@bancaifigest.it` (costante `CAREERS_EMAIL` in `tools/build.py`). Il codice di validazione del vecchio modulo in `assets/js/main.js` è inattivo (si attiva solo se la pagina contiene `#tm-careers-form`).
 
+## Messa online (IT)
+
+Il sito è statico: basta copiare tutti i file (pagine `.html`, cartelle `assets/` e `documenti/`) nella radice del dominio **https://bancaifigest.it/**, su qualsiasi hosting. I collegamenti sono tutti relativi: non serve modificare nulla per il nuovo dominio. Assicurarsi che anche `www.bancaifigest.it` porti allo stesso sito.
+
+## Link per le firme email
+
+L'informativa privacy usata nelle firme email è `documenti/informativa-privacy.pdf`. Indirizzo da usare nelle firme:
+
+https://bancaifigest.it/documenti/informativa-privacy.pdf
+
+Per aggiornarla in futuro basta sostituire il file mantenendo lo stesso nome e percorso: il link nelle firme resta valido. Il link funziona dal giorno in cui il sito è online su bancaifigest.it.
+
 ## Accessibilità
 
 La Dichiarazione di Accessibilità dichiara il sito "parzialmente conforme" (UNI EN 301549 / WCAG 2.2 AA): le pagine web rispettano i criteri, i PDF collegati non ancora. Quando i PDF saranno corretti, tornare a "conforme" e togliere il blocco "Contenuti non accessibili" in `tools/build.py`. Per le pagine web:
