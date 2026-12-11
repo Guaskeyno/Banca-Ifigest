@@ -123,13 +123,13 @@ IMG_ONERROR = (
 )
 
 
-def placeholder(cls="", label="Immagine", hint=""):
+def placeholder(cls="", label="Immagine", hint="", alt=""):
     """Segnaposto immagine. Contiene già il percorso dell'immagine definitiva
     (assets/img/pages/<pagina>-<hint>.jpg o .jpeg, assegnato in add()): finché il file
     non esiste resta il segnaposto; appena caricato, compare."""
     return (
         f'<div class="tm-placeholder {cls}">'
-        f'<img class="tm-photo" src="__IMG:{hint}__" alt="" loading="lazy" decoding="async" onerror="{IMG_ONERROR}">'
+        f'<img class="tm-photo" src="__IMG:{hint}__" alt="{escape(alt)}" loading="lazy" decoding="async" onerror="{IMG_ONERROR}">'
         '<span uk-icon="icon: image; ratio: 2"></span></div>'
     )
 
@@ -995,14 +995,16 @@ GROUP_LOGOS = [
     ("chi-siamo.html", "Banca Ifigest - La Banca"),  # pagina interna: stessa scheda
     ("https://www.lbcapitalsgr.it/", "L&B Capital SGR"),
     ("https://lbpartners.it/", "L&B Partners"),
-    None,  # Sevian Fiduciaria
+    (None, "Sevian Fiduciaria"),  # senza link: il nome va nel testo alternativo del logo
     ("https://www.fundstore.it/", "Fundstore"),
 ]
 
 
 def group_logo(i, link):
-    media = placeholder("tm-placeholder-square tm-placeholder-logo", hint=f"logo-{i}")
-    if link:
+    url, name = link
+    # logo senza link: il nome della società è il testo alternativo (WCAG 1.1.1); con link lo dà l'aria-label
+    media = placeholder("tm-placeholder-square tm-placeholder-logo", hint=f"logo-{i}", alt="" if url else name)
+    if url:
         url, name = link
         if url.startswith("http"):
             media = (
@@ -1164,9 +1166,11 @@ def data_table(title, rows):
         for l, a, b, lvl in rows
     )
     return (
-        f'<div><table class="tm-data-table tm-data-table-years"><caption>{title}</caption>'
+        # contenitore scorrevole (raggiungibile da tastiera) se il testo viene ingrandito o spaziato (WCAG 1.4.10, 1.4.12)
+        f'<div><div class="tm-table-scroll" role="region" aria-label="{title}" tabindex="0">'
+        f'<table class="tm-data-table tm-data-table-years"><caption>{title}</caption>'
         '<thead><tr><th scope="col">Voce (migliaia di euro)</th><th scope="col">31/12/2025</th><th scope="col">31/12/2024</th></tr></thead>'
-        f"<tbody>{body}</tbody></table></div>"
+        f"<tbody>{body}</tbody></table></div></div>"
     )
 
 

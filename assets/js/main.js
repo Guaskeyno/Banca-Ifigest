@@ -278,11 +278,73 @@
     });
   }
 
+
+  // Menu desktop da tastiera (WCAG 2.1.1): le voci principali sono link alle pagine di sezione, quindi Invio
+  // apre la pagina; Freccia giù apre il sottomenu e porta il focus sulla prima voce, Esc lo chiude e torna alla voce.
+  // (Senza questo, UIkit simula un clic sul link e la freccia giù apriva la pagina di sezione.)
+  function initNavbarKeyboard() {
+    if (!window.UIkit) return;
+    document.querySelectorAll('.tm-header .uk-navbar-nav > li.uk-parent').forEach(function (li) {
+      var link = li.querySelector(':scope > a');
+      var dropEl = li.querySelector('.uk-navbar-dropdown');
+      if (!link || !dropEl) return;
+      function items() { return [].slice.call(dropEl.querySelectorAll('a[href]')); }
+      link.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowDown') return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var drop = UIkit.drop(dropEl);
+        if (drop && !drop.isToggled()) drop.show(link);
+        // UIkit apre il sottomenu con un breve ritardo: si attende che sia visibile prima di spostare il focus
+        var tries = 0;
+        (function focusFirst() {
+          var first = items()[0];
+          if (first && getComputedStyle(dropEl).display !== 'none') { first.focus(); return; }
+          if (++tries < 40) setTimeout(focusFirst, 25);
+        })();
+      }, true);
+      dropEl.addEventListener('keydown', function (e) {
+        var list = items(), i = list.indexOf(document.activeElement);
+        if (e.key === 'Escape') {
+          e.preventDefault(); e.stopPropagation();
+          UIkit.drop(dropEl).hide(false);
+          link.focus();
+        } else if (e.key === 'ArrowDown' && i > -1) {
+          e.preventDefault(); e.stopPropagation(); list[(i + 1) % list.length].focus();
+        } else if (e.key === 'ArrowUp' && i > -1) {
+          e.preventDefault(); e.stopPropagation();
+          if (i === 0) { UIkit.drop(dropEl).hide(false); link.focus(); } else list[i - 1].focus();
+        }
+      }, true);
+    });
+  }
+
+
+  // Ricerca nell'header (WCAG 2.1.1, 2.4.3): all'apertura il focus va nel campo di ricerca;
+  // Esc chiude il pannello e riporta il focus sull'icona della lente.
+  function initSearchDrop() {
+    if (!window.UIkit) return;
+    document.querySelectorAll('.tm-search-drop').forEach(function (drop) {
+      var toggle = drop.parentElement.querySelector('.tm-search-toggle');
+      var input = drop.querySelector('input');
+      UIkit.util.on(drop, 'shown', function () { if (input) input.focus(); });
+      drop.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        e.preventDefault();
+        e.stopPropagation();
+        UIkit.drop(drop).hide(false);
+        if (toggle) toggle.focus();
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeroVideo();
     initVideoToggle();
     initOffcanvasFocus();
     initSearchPage();
+    initNavbarKeyboard();
+    initSearchDrop();
     initCareersForm();
   });
 })();

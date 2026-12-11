@@ -283,7 +283,7 @@ p, li, td, th, dd, dt, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
 .uk-search-default .uk-search-input {
   height: 48px;
   padding-left: 48px !important;
-  border: 1px solid var(--ifg-line);
+  border: 1px solid rgb(95, 120, 130); /* bordo del campo visibile: 4,7:1 sul bianco, 3,8:1 sull’azzurro dell’header (WCAG 1.4.11) */
   border-radius: 500px;
   background: var(--ifg-white);
   color: var(--ifg-dark);
@@ -1284,3 +1284,18 @@ p, li, td, th, dd, dt, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
 .tm-category-intro .tm-bullet-list + h3 { margin-top: 20px; }
 .tm-category-intro h3.tm-doc-group { margin-top: 32px; }
 .tm-cta-note a { overflow-wrap: anywhere; }
+
+/* WCAG 1.4.10 / 1.4.12: su schermi stretti i testi lunghi dei pulsanti vanno a capo invece di uscire dallo schermo
+   (stessa altezza su una riga: 22px + 2 × 12px = 46px) */
+@media (max-width: 639px) {
+  .uk-button { white-space: normal; max-width: 100%; overflow-wrap: anywhere; line-height: 22px; padding-top: 12px; padding-bottom: 12px; }
+}
+/* Tabelle dei dati societari: scorrono orizzontalmente solo se non c'è spazio (testo ingrandito o spaziato) */
+.tm-table-scroll { overflow-x: auto; }
+@media (max-width: 639px) {
+  .tm-data-table-years thead th + th { width: auto; }
+  .tm-data-table-years td { padding-left: 8px; }
+  .tm-data-table-years th, .tm-data-table-years td { font-size: 15px; }
+}
+/* Mappe Google (Contatti): indicatore di focus quando la mappa riceve il focus da tastiera (WCAG 2.4.7) */
+iframe.tm-map:focus { outline: 2px solid var(--ifg-primary); outline-offset: 2px; }
