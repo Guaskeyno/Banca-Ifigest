@@ -528,10 +528,10 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
-# Documenti ospitati dal sito: i link ai PDF di bancaifigest.com nel sorgente diventano la copia in documenti/
+# Documenti ospitati dal sito: i link ai documenti (PDF, Excel, Word) di bancaifigest.com nel sorgente diventano la copia in documenti/
 # (stesso percorso, senza "PDF/"; i vecchi caricamenti WordPress finiscono in documenti/archivio/).
 # Se la copia locale non esiste il link resta quello originale. Così il sito non dipende né dal vecchio sito né dall'hosting.
-DOC_URL_RE = re.compile(r'href="(https?://(?:www\.)?bancaifigest\.com/[^"]+?\.pdf)"', re.I)
+DOC_URL_RE = re.compile(r'href="(https?://(?:www\.)?bancaifigest\.com/[^"]+?\.(?:pdf|xlsx|docx))"', re.I)
 
 
 def local_doc(url):
