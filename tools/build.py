@@ -8,6 +8,7 @@ Every page shares the same header, sub-navigation and footer. Edit the content b
 The generated .html files are written to the repository root, together with
 assets/js/search-index.js (used by the search page).
 """
+import html
 import json
 import re
 from html import escape
@@ -527,6 +528,37 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
+# Documenti ospitati dal sito: i link ai PDF di bancaifigest.com nel sorgente diventano la copia in documenti/
+# (stesso percorso, senza "PDF/"; i vecchi caricamenti WordPress finiscono in documenti/archivio/).
+# Se la copia locale non esiste il link resta quello originale. Così il sito non dipende né dal vecchio sito né dall'hosting.
+DOC_URL_RE = re.compile(r'href="(https?://(?:www\.)?bancaifigest\.com/[^"]+?\.pdf)"', re.I)
+
+
+def local_doc(url):
+    import urllib.parse
+    path = urllib.parse.unquote(urllib.parse.urlsplit(html.unescape(url)).path)
+    path = re.sub(r"/+", "/", path).lstrip("/")
+    path = re.sub(r"^PDF/", "", path)
+    path = re.sub(r"^wp-content/uploads/", "archivio/", path)
+    parts = [re.sub(r"[^A-Za-z0-9._-]+", "-", p).strip("-") for p in path.split("/")]
+    local = "documenti/" + "/".join(parts)
+    return local if (ROOT / local).exists() else None
+
+
+def localize_docs(body):
+    def sub(m):
+        local = local_doc(m.group(1))
+        if local:
+            DOCS_LOCAL.add(local)
+            return f'href="{local}"'
+        DOCS_MISSING.add(m.group(1))
+        return m.group(0)
+    return DOC_URL_RE.sub(sub, body)
+
+
+DOCS_LOCAL, DOCS_MISSING = set(), set()
+
+
 def add(slug, title, description, body, keywords=""):
     page_name = slug.replace(".html", "")
     page_name = "home" if page_name == "index" else page_name
@@ -546,6 +578,7 @@ def add(slug, title, description, body, keywords=""):
 
     body = re.sub(r"__IMG:([^_]*)__", name, body)
     body = responsive_hero(body, page_name)
+    body = localize_docs(body)
     PAGES.append((slug, title, description, body, keywords))
 
 
@@ -1800,6 +1833,9 @@ def main():
         (ROOT / slug).write_text(page(slug, title, description, body), encoding="utf-8")
     write_image_manifest()
     print(f"Built {len(PAGES)} pages")
+    print(f"Documenti locali: {len(DOCS_LOCAL)}; link ancora esterni (file mancante): {len(DOCS_MISSING)}")
+    for u in sorted(DOCS_MISSING):
+        print("  manca:", u)
 
 
 if __name__ == "__main__":

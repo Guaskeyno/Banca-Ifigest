@@ -53,6 +53,15 @@ La pagina `lavora-con-noi.html` non ha più un modulo: le candidature si inviano
 
 Il sito è statico: basta copiare le pagine `.html` e le cartelle `assets/` e `documenti/` nella radice del dominio **https://bancaifigest.it/**, su qualsiasi hosting. Le cartelle `tools/` e `content/` e questo README servono solo per modificare il sito e non vanno pubblicati. I collegamenti sono tutti relativi: non serve modificare nulla per il nuovo dominio. Assicurarsi che anche `www.bancaifigest.it` porti allo stesso sito.
 
+## Documenti (PDF)
+
+Tutti i PDF collegati dal sito sono ospitati nel sito stesso, nella cartella `documenti/`: il sito non dipende dal vecchio bancaifigest.com né dall'hosting scelto.
+
+- Nel generatore i link restano scritti con l'indirizzo originale di bancaifigest.com; `tools/build.py` li sostituisce in automatico con la copia in `documenti/` (stesso percorso, senza `PDF/`; i vecchi caricamenti WordPress sono in `documenti/archivio/`). Se la copia manca, il link resta quello originale e il generatore lo segnala.
+- Per aggiornare un documento: sostituire il file in `documenti/` mantenendo nome e percorso.
+- Per aggiungerne uno nuovo: inserire il link nel generatore e copiare il file nel percorso corrispondente in `documenti/`.
+- `tools/documenti-origine.csv` elenca per ogni documento l'indirizzo originale e il nuovo percorso (utile all'IT per eventuali reindirizzamenti dal vecchio sito).
+
 ## Link per le firme email
 
 L'informativa privacy usata nelle firme email è `documenti/informativa-privacy.pdf`. Indirizzo da usare nelle firme:
