@@ -161,6 +161,14 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 | `contatti-hero-3x4.webp` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
 | `contatti-hero-9x16.webp` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
 
+## Lavora con noi (`lavora-con-noi-modulo.html`)
+
+| File | Uso | Dimensioni consigliate |
+|---|---|---|
+| `lavora-con-noi-modulo-hero.webp` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+| `lavora-con-noi-modulo-hero-3x4.webp` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
+| `lavora-con-noi-modulo-hero-9x16.webp` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
+
 ## Lavora con noi (`lavora-con-noi.html`)
 
 | File | Uso | Dimensioni consigliate |

@@ -136,7 +136,7 @@ def placeholder(cls="", label="Immagine", hint="", alt=""):
 
 def is_banca(slug):
     """Marchio Banca Ifigest e tema chiaro (#DDE9EE) su tutte le pagine tranne Il Gruppo e Lavora con noi."""
-    return slug not in ("il-gruppo.html", "lavora-con-noi.html")
+    return slug not in ("il-gruppo.html", "lavora-con-noi.html", "lavora-con-noi-modulo.html")
 
 
 def logo(slug, where):
@@ -388,7 +388,7 @@ def asset(path):
 
 
 # Pagine online ma scollegate dal sito: niente ricerca interna, niente indicizzazione
-UNLINKED = {"collocamento.html"}
+UNLINKED = {"collocamento.html", "lavora-con-noi-modulo.html"}
 
 
 def page(slug, title, description, body):
@@ -995,7 +995,7 @@ GROUP_LOGOS = [
     ("chi-siamo.html", "Banca Ifigest - La Banca"),  # pagina interna: stessa scheda
     ("https://www.lbcapitalsgr.it/", "L&B Capital SGR"),
     ("https://lbpartners.it/", "L&B Partners"),
-    (None, "Sevian Fiduciaria"),  # senza link: il nome va nel testo alternativo del logo
+    ("wealth-management.html", "Sevian Fiduciaria"),  # pagina interna (Wealth Management): stessa scheda
     ("https://www.fundstore.it/", "Fundstore"),
 ]
 
@@ -1626,26 +1626,23 @@ SITE_URL = "https://bancaifigest.it"
 # "Il Fornitore dichiara...": testo della Compliance (11/12/2026), riformulato in base alla verifica di accessibilità dello stesso giorno
 ACCESSIBILITY_SITE_URL = SITE_URL + "/"
 AGID_DIFENSORE_URL = "https://www.agid.gov.it/it/agenzia/difensore-civico-per-il-digitale"
-# Contenuto ridotto su richiesta del team (11/12/2026): solo la dichiarazione della Compliance, riformulata in base
-# alla verifica di accessibilità dell'11/12/2026, e l'elenco dei contenuti non accessibili.
+# Testo validato dalla Compliance (11/12/2026).
 add(
     "dichiarazione-accessibilita.html",
     "Dichiarazione di Accessibilità",
     "Dichiarazione di accessibilità del sito Banca Ifigest.",
     hero("Dichiarazione di Accessibilità", image=False)
     + lead(
-        "<p>Il Fornitore dichiara che le pagine web del presente sito, pubblicato in data 15 dicembre 2026, sono conformi ai requisiti tecnici previsti dalle WCAG 2.1, livello AA, come verificato l’11 dicembre 2026 (la verifica ha incluso anche i criteri delle WCAG 2.2, livello AA). Il sito nel suo complesso è parzialmente conforme alla normativa vigente e applicabile in materia di accessibilità digitale, poiché la maggior parte dei documenti PDF scaricabili non soddisfa ancora tali requisiti, come indicato nella sezione “Contenuti non accessibili”.</p>",
+        "<p>Si dichiara e si garantisce che il presente sito web, pubblicato in data 15 dicembre 2026, è conforme alla normativa vigente e applicabile in materia di accessibilità digitale, con particolare riferimento ai requisiti tecnici previsti dalle WCAG 2.1, livello AA, e successive disposizioni applicabili.</p>",
         "dark",
     )
     + text_section(
-        block("Contenuti non accessibili", "<p>I contenuti di seguito elencati non sono accessibili per i seguenti motivi:</p>" + link_list([
-            "Documenti PDF: la maggior parte dei documenti PDF pubblicati (fogli informativi, guide, informative e documenti societari) non è ancora pienamente accessibile. In molti casi i documenti non sono strutturati con tag, non indicano la lingua o il titolo e le immagini sono prive di testo alternativo (criteri WCAG 1.1.1, 1.3.1, 2.4.2 e 3.1.1).",
-            "Alcuni fogli informativi relativi a prodotti di terzi, le guide “Strong Customer Authentication MiTO” e il documento “Patriot Act” sono scansioni prive di testo selezionabile e non sono leggibili dai lettori di schermo.",
-        ]) + "<p>Non è stato possibile adeguare questi documenti prima della pubblicazione del nuovo sito: l’adeguamento è pianificato dopo la messa online.</p>"
-        + '<p>Nel frattempo, per ricevere il contenuto di questi documenti in un formato accessibile è possibile scrivere a <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a>.</p>'),
-        sid="contenuti-non-accessibili",
+        block("Modalità di invio delle segnalazioni",
+            '<p>Banca Ifigest SpA mette a disposizione l’indirizzo e-mail <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a> per notificare i casi di mancata conformità e per richiedere informazioni e contenuti che sono esclusi dall’ambito di applicazione della Direttiva.</p>'
+            + "<p>Il responsabile delle segnalazioni inoltrate dagli utenti è Giulia Susini.</p>"),
+        sid="segnalazioni",
     ),
-    "accessibilità wcag en 301 549 contenuti non accessibili pdf",
+    "accessibilità wcag segnalazioni",
 )
 
 # Disconoscimento operazioni: contenuti di bancaifigest.com/disconoscimento-operazioni/
@@ -1983,6 +1980,82 @@ def careers_text():
   </div>
 </section>"""
 
+
+# Versione con modulo di candidatura (non collegata dal menu: pagina separata, noindex)
+# Destinatari: Risorse Umane, oppure solo L&B Partners se scelta come società.
+CAREERS_TO = CAREERS_EMAIL  # Risorse Umane (indirizzo indicato dal team il 10/12/2026)
+CAREERS_TO_LBP = "recruiting@lbpartners.it"
+# Indirizzo del servizio che riceve il modulo e invia le email (vuoto = invio non ancora attivo).
+CAREERS_FORM_ENDPOINT = ""
+CAREERS_COMPANIES = ["Banca Ifigest", "L&B Partners SpA", "L&B Capital SGR", "Altro (specificare)"]
+CAREERS_MESSAGE_MAX = 250
+
+
+def form_field(fid, label, control, width="1-1", hint=""):
+    hint_html = f'<p class="tm-field-hint" id="{fid}-hint">{hint}</p>' if hint else ""
+    return (
+        f'<div class="uk-width-{width}@s"><div class="tm-field" data-field="{fid}">'
+        f'<label class="tm-label" for="{fid}">{label}</label>{control}{hint_html}'
+        f'<p class="tm-field-error" id="{fid}-error" aria-live="polite"></p></div></div>'
+    )
+
+
+def careers_form():
+    def text(fid, kind="text", extra=""):
+        return f'<input class="uk-input tm-input" id="{fid}" name="{fid}" type="{kind}" required aria-describedby="{fid}-error"{extra}>'
+
+    options = "".join(f'<option value="{escape(c)}">{escape(c)}</option>' for c in CAREERS_COMPANIES)
+    cv = (
+        '<div class="tm-file" uk-form-custom="target: true">'
+        '<input id="cv" name="cv" type="file" accept="application/pdf,.pdf" required aria-describedby="cv-hint cv-error">'
+        '<input class="uk-input tm-input" type="text" placeholder="Nessun file selezionato" tabindex="-1" aria-hidden="true" readonly>'
+        '<span class="uk-button uk-button-default tm-file-button" aria-hidden="true"><span uk-icon="icon: upload; ratio: .9"></span> Scegli file</span>'
+        "</div>"
+    )
+    fields = "".join([
+        form_field("nome", "Nome", text("nome", extra=' autocomplete="given-name"'), "1-2"),
+        form_field("cognome", "Cognome", text("cognome", extra=' autocomplete="family-name"'), "1-2"),
+        form_field("email", "Email", text("email", "email", ' autocomplete="email" inputmode="email"'), "1-2"),
+        form_field("telefono", "Telefono", text("telefono", "tel", ' autocomplete="tel" inputmode="tel" placeholder="333 1234567"'), "1-2"),
+        form_field("cv", "Allega CV (max 5 MB, formato PDF)", cv, hint="Formato PDF, dimensione massima 5 MB"),
+        form_field("societa", "Seleziona la società per la quale si invia la candidatura",
+                   '<select class="uk-select tm-input" id="societa" name="societa" required aria-describedby="societa-error">'
+                   f'<option value="" selected disabled>Seleziona</option>{options}</select>'),
+        '<div class="uk-width-1-1" id="societa-altro-wrap" hidden>'
+        '<div class="tm-field" data-field="societa-altro"><label class="tm-label" for="societa-altro">Specificare la società</label>'
+        '<input class="uk-input tm-input" id="societa-altro" name="societa_altro" type="text" aria-describedby="societa-altro-error" disabled>'
+        '<p class="tm-field-error" id="societa-altro-error" aria-live="polite"></p></div></div>',
+        form_field("messaggio", "Messaggio (facoltativo)",
+                   f'<textarea class="uk-textarea tm-input" id="messaggio" name="messaggio" rows="5" maxlength="{CAREERS_MESSAGE_MAX}" aria-describedby="messaggio-hint messaggio-error"></textarea>',
+                   hint=f'<span id="messaggio-count">0</span>/{CAREERS_MESSAGE_MAX} caratteri'),
+        '<div class="uk-width-1-1"><div class="tm-field" data-field="privacy">'
+        '<label class="tm-check"><input class="uk-checkbox" id="privacy" name="privacy" type="checkbox" value="accettata" required aria-describedby="privacy-error">'
+        '<span>Ho letto e accetto la <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a></span></label>'
+        '<p class="tm-field-error" id="privacy-error" aria-live="polite"></p></div></div>',
+    ])
+    return f"""
+<section class="uk-section tm-section-form">
+  <div class="uk-container uk-container-large">
+    <p class="tm-form-intro">Invia la tua candidatura compilando il modulo di seguito.<br>Per richiedere informazioni o supporto, è possibile fare riferimento all'indirizzo: <a href="mailto:{CAREERS_TO}">{CAREERS_TO}</a></p>
+    <form class="tm-form" id="tm-careers-form" novalidate data-endpoint="{CAREERS_FORM_ENDPOINT}" data-to="{CAREERS_TO}" data-to-lbp="{CAREERS_TO_LBP}">
+      <div class="uk-grid-medium" uk-grid>{fields}</div>
+      <div class="tm-form-actions">
+        <button class="uk-button uk-button-primary" type="submit">Invia</button>
+      </div>
+      <div class="tm-form-status" id="tm-form-status" role="status" aria-live="polite" hidden></div>
+    </form>
+  </div>
+</section>"""
+
+
+
+add(
+    "lavora-con-noi-modulo.html",
+    "Lavora con noi",
+    "Costruiamo insieme il futuro del Gruppo Bancario Ifigest: invia la tua candidatura.",
+    hero("Lavora con noi", "Costruiamo insieme il futuro del Gruppo Bancario Ifigest") + careers_form(),
+    "lavora con noi candidatura modulo cv",
+)
 
 add(
     "lavora-con-noi.html",
