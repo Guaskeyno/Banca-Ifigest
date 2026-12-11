@@ -39,9 +39,9 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 
 | File | Uso | Dimensioni consigliate |
 |---|---|---|
-| `collocamento-hero.webp` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
-| `collocamento-hero-3x4.webp` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
-| `collocamento-hero-9x16.webp` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
+| `collocamento-hero.jpg` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+| `collocamento-hero-3x4.jpg` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
+| `collocamento-hero-9x16.jpg` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
 
 ## Lombard Loans (`lombard-loans.html`)
 
@@ -136,6 +136,14 @@ Finché un file manca, la pagina mostra il segnaposto; appena caricato, l'immagi
 | `richiedi-pos-hero.webp` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
 | `richiedi-pos-hero-3x4.webp` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
 | `richiedi-pos-hero-9x16.webp` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
+
+## Investimenti ESG (`investimenti-esg.html`)
+
+| File | Uso | Dimensioni consigliate |
+|---|---|---|
+| `investimenti-esg-hero.webp` | Testata (hero), occupa lo schermo sotto l'header | 2880 × 1620 px (16:9) |
+| `investimenti-esg-hero-3x4.webp` | Testata su tablet (fino a 959 px di larghezza) | 1375 × 1833 px (3:4, verticale) |
+| `investimenti-esg-hero-9x16.webp` | Testata su smartphone (fino a 639 px di larghezza) | 846 × 1833 px (9:16, verticale) |
 
 ## Finanza Strutturata (`finanza-strutturata.html`)
 

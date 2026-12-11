@@ -21,6 +21,8 @@ SITE = "Banca Ifigest"
 # Navigation
 # --------------------------------------------------------------------------
 BANCA_ONLINE_URL = "https://areariservata.bancaifigest.it/CBL-MITO-WA/"
+# Pulsante "Accedi alla Banca Online" della pagina Servizi Bancari (indirizzo fornito dal team)
+BANCA_ONLINE_CTA_URL = "https://areariservata.bancaifigest.it/CBL-MITO-WA-2.0/?v=4150"
 
 NAV = [
     {
@@ -34,7 +36,7 @@ NAV = [
             ("Informazioni", "info-prodotti.html"),
             ("Sostenibilità", "sostenibilita.html"),
             ("Area Soci", "area-soci.html"),
-            ("Collocamento", "collocamento.html"),
+            # Collocamento: pagina mantenuta ma scollegata dal sito, in attesa dei nuovi contenuti
         ],
     },
     {
@@ -58,6 +60,7 @@ NAV = [
             ("Consulenza e Servizi d'Investimento", "consulenza-e-servizi-di-investimento.html"),
             ("Servizi Bancari", "servizi-bancari.html"),
             ("Prodotti Assicurativi", "prodotti-assicurativi.html"),
+            ("Investimenti ESG", "investimenti-esg.html"),
             ("Wealth Management", "wealth-management.html"),
             ("Richiedi il tuo POS", "richiedi-pos.html"),
             ("Finanza Strutturata", "finanza-strutturata.html"),
@@ -384,6 +387,10 @@ def asset(path):
     return f"{path}?v={digest}"
 
 
+# Pagine online ma scollegate dal sito: niente ricerca interna, niente indicizzazione
+UNLINKED = {"collocamento.html"}
+
+
 def page(slug, title, description, body):
     full_title = SITE if slug == "index.html" else f"{title} – {SITE}"
     return f"""<!doctype html>
@@ -392,7 +399,7 @@ def page(slug, title, description, body):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(full_title)}</title>
-  <meta name="description" content="{escape(description)}">
+  <meta name="description" content="{escape(description)}">{'<meta name="robots" content="noindex">' if slug in UNLINKED else ''}
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -495,6 +502,11 @@ def doc_list(items):
     return '<ul class="tm-doc-list">' + "".join(lis) + "</ul>"
 
 
+def doc_group(title, docs, intro=""):
+    """Gruppo di documenti senza fisarmonica: sottotitolo + elenco."""
+    return f'<div class="tm-doc-group-block"><h3 class="tm-doc-group">{title}</h3>{intro}<div class="tm-docs-plain">{doc_list(docs)}</div></div>'
+
+
 def doc_accordion(groups):
     """Documenti a fisarmonica, come la pagina Documentazione del riferimento.
     groups: [(titolo, [etichetta | (etichetta, url)])]"""
@@ -577,6 +589,8 @@ def add(slug, title, description, body, keywords=""):
         return f"{base}.{found[0] if found else 'jpg'}"
 
     body = re.sub(r"__IMG:([^_]*)__", name, body)
+    # immagini semplici (loghi): __IMGSRC:<nome>__ -> assets/img/pages/<pagina>-<nome>.<ext>
+    body = re.sub(r"__IMGSRC:([^_]+)__", lambda m: asset(find_image(f"assets/img/pages/{page_name}-{m.group(1)}")), body)
     body = responsive_hero(body, page_name)
     body = localize_docs(body)
     PAGES.append((slug, title, description, body, keywords))
@@ -676,6 +690,10 @@ add(
 )
 
 COMING_SOON = "<p>Questa sezione è in arrivo</p>"
+FUNDSTORE_URL = "https://www.fundstore.it/"
+SEVIAN_WHISTLEBLOWING_URL = "https://private.mygovernance.it/mywhistleblowing/sevian/13969/"
+SEVIAN_WHISTLEBLOWING = f'<p>Per la piattaforma Whistleblowing di Sevian, si rimanda al seguente link: <a href="{SEVIAN_WHISTLEBLOWING_URL}" target="_blank" rel="noopener">{SEVIAN_WHISTLEBLOWING_URL}</a></p>'
+
 LOREM = "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>"  # TODO: testo definitivo
 
 # Layout "prodotti" (come https://www.lbcapitalsgr.it/prodotti/) ----------------
@@ -739,6 +757,14 @@ def info_columns(items):
     return f'<div class="uk-grid-large tm-products tm-info-columns {widths[len(items)]}" uk-grid>{cols}</div>'
 
 
+def partner_logo(page_hint, url, name):
+    """Logo cliccabile verso un sito esterno (file in assets/img/pages/<pagina>-logo-<nome>.*)."""
+    return (
+        f'<a class="tm-partner-logo" href="{url}" target="_blank" rel="noopener" aria-label="{escape(name)} (si apre in una nuova scheda)">'
+        f'<img src="__IMGSRC:{page_hint}__" alt="" width="200" height="200" loading="lazy"></a>'
+    )
+
+
 def centered_cta(label, href):
     return f'<div class="tm-category-cta uk-text-center">{button(label, href)}</div>'
 
@@ -753,6 +779,7 @@ add(
     )
     + lead(
         "<p>I servizi bancari Ifigest sono pensati per una clientela selezionata che richiede qualità, riservatezza e operatività senza compromessi. Dal conto corrente alla carta di credito premium, ogni strumento accompagna la vita quotidiana con la stessa cura che dedichiamo alla gestione del patrimonio.</p>"
+        "<p>Ai servizi di investimento, si affianca in modo complementare una qualificata offerta di servizi e prodotti bancari. Garantendo la massima flessibilità, riservatezza ed efficienza, Banca Ifigest mette infatti a disposizione della propria clientela, anche in modalità “home banking”, tutti i principali servizi bancari legati al conto corrente.</p>"
     )
     + category(
         "conto-corrente", "lock", "Conto Corrente",
@@ -765,8 +792,21 @@ add(
         "<p>La carta di credito Banca Ifigest, <strong>in partnership con Nexi</strong>, offre i massimi livelli di sicurezza e flessibilità per i pagamenti quotidiani e online, con le funzionalità Apple Pay per i pagamenti contactless. Disponibile nelle versioni <strong>individuale, aziendale e Black</strong>.</p>",
         extra=button("Contatta una filiale", "contatti.html")
         + '<p class="tm-note">Consulta i fogli informativi relativi ai conti correnti e alle carte <a href="info-prodotti.html#trasparenza">qui</a>.</p>',
+    )
+    + category(
+        "banca-online", "laptop", "Banca Online",
+        "<p>La banca sempre a portata di mano, con la libertà di operare sui propri rapporti accedendo in ogni momento della giornata da computer, tablet o smartphone.</p>",
+        muted=True,
+        extra=f'<a class="uk-button uk-button-primary" href="{BANCA_ONLINE_CTA_URL}" target="_blank" rel="noopener">Accedi alla Banca Online</a>',
+    )
+    + category(
+        "indici-di-riferimento", "file-text", "Indici di riferimento",
+        "<p>Banca Ifigest, ai sensi dell’art. 28, par. 2, del Regolamento UE n. 2016/1011 sugli indici di riferimento utilizzati negli strumenti finanziari e nei contratti finanziari, si è munita di un Piano di sostituzione degli indici di riferimento dalla medesima utilizzati, in cui sono illustrate le azioni che saranno intraprese per l’ipotesi in cui detti indici dovessero cessare di essere diffusi o il relativo criterio di calcolo dovesse subire modifiche sostanziali.</p>",
+        extra=doc_group("Documenti", [
+            ("Piano di sostituzione degli indici di riferimento", "https://www.bancaifigest.com/PDF/Trasparenza/087.pdf"),
+        ]),
     ),
-    "conto corrente carta di credito nexi apple pay conto remunerato",
+    "conto corrente carta di credito nexi apple pay conto remunerato home banking banca online indici di riferimento",
 )
 
 add(
@@ -780,14 +820,24 @@ add(
     + category(
         "gestioni-patrimoniali", "album", "Gestioni Patrimoniali",
         "<p>Le Gestioni Patrimoniali di Banca Ifigest <strong>non replicano passivamente la struttura del benchmark</strong>, ma operano in modo attivo sulla base di strategie di investimento globali e diversificate sulle principali asset class, con ottimizzazione dei portafogli e utilizzo di tutti gli strumenti del mercato finanziario.</p>"
-        "<p>Il team di gestione opera dai desk di Milano, Firenze e Roma, con competenze in analisi dei mercati finanziari, selezione di obbligazioni governative e societarie e stock picking azionario.</p>"
-        "<p>In virtù degli obiettivi di investimento del cliente, sono altresì disponibili <strong>linee di investimento flessibili e personalizzabili</strong> con le specifiche esigenze di ogni investitore.</p>"
-        "<p>Grazie alle competenze del proprio team di gestione, Banca Ifigest fornisce altresì consulenza e servizi di asset management per alcune primarie Società di gestione estere, attive su Fondi comuni e SICAV dedicati sia a clientela privata che istituzionale.</p>",
+        "<p>Il team di gestione opera dai desk di Milano, Firenze e Roma, con competenze in analisi dei mercati finanziari, selezione di obbligazioni governative e societarie e stock picking azionario.</p>",
         muted=True,
+    )
+    # Asset Management: testo di bancaifigest.com/i-nostri-servizi/gestione-di-patrimoni/
+    + category(
+        "asset-management", "world", "Asset Management",
+        "<p>Grazie alle competenze del proprio team di gestione, Banca Ifigest fornisce consulenza e servizi di asset management per alcune primarie Società di gestione estere, attive su Fondi comuni e su SICAV dedicati sia a Clientela privata che istituzionale.</p>"
+        "<p>Banca Ifigest risponde in modo puntuale agli obiettivi personali di investimento attraverso una proposta diversificata di <strong>Linee di Gestione</strong>, in grado di soddisfare il profilo di rischio, le esigenze finanziarie e gli orizzonti temporali di investimento manifestati dal Cliente.</p>"
+        "<p>Le <strong>gestioni patrimoniali</strong> di Banca Ifigest hanno come obiettivo primario la rivalutazione nel tempo del patrimonio del Cliente, con la ricerca di un costante equilibrio tra <strong>crescita e conservazione del capitale</strong>. Grazie quindi ad una gestione “attiva” e a una diversificazione degli investimenti e della strategia, cerca quindi di <strong>cogliere le migliori opportunità</strong> in tutti i principali mercati finanziari.</p>"
+        "<p>La proposta di Banca Ifigest si basa su una famiglia di linee di gestione articolata in termini di rischio e di orizzonte temporale di investimento.</p>"
+        "<p>Le linee della famiglia “Strategia”:</p>"
+        + link_list(["Linea di gestione Monetaria", "Linea di gestione Obbligazionaria", "Linea di gestione Patrimonio", "Linea di gestione Flessibile", "Linea di gestione Bilanciata", "Linea di gestione Azionaria", "Linea di gestione in fondi", "Linea di gestione Personal Finance"])
+        + "<p>In virtù degli obiettivi di investimento del cliente, sono altresì disponibili linee di investimento flessibili e personalizzabili con le specifiche esigenze di ogni investitore.</p>",
     )
     + category(
         "consulenza-evoluta", "commenting", "Consulenza Evoluta",
         "<p>In sintonia con il profilo e con gli obiettivi di investimento del cliente, il servizio di consulenza di Banca Ifigest fornisce <strong>raccomandazioni personalizzate su tutti i principali strumenti finanziari</strong>. Un servizio costruito sulla conoscenza approfondita del cliente, libero da condizionamenti di prodotto grazie all'architettura aperta della banca.</p>",
+        muted=True,
         extra=product_lists([
             ("Piani di investimento", [
                 ("Piani Individuali di Risparmio (PIR)", "contatti.html"),
@@ -795,8 +845,20 @@ add(
             ]),
         ]),
     )
-    + category("trading", "table", "Trading e Negoziazione Titoli", COMING_SOON, muted=True),
-    "gestioni patrimoniali consulenza evoluta pir pac trading negoziazione titoli asset management",
+    + category(
+        "trading", "table", "Trading e Negoziazione Titoli",
+        "<p>Banca Ifigest offre servizi di raccolta ordini su tutti i mercati finanziari, domestici ed internazionali. Compravendite di obbligazioni, azioni, derivati, cambi ed ogni altro tipo di contratto e strumento finanziario possono essere effettuate con facilità e tempestività dalla struttura di negoziazione della Banca.</p>",
+    )
+    # Collocamento fondi comuni: testo di bancaifigest.com/i-nostri-servizi/servizi-di-investimento/
+    + category(
+        "collocamento-fondi-comuni", "cart", "Collocamento Fondi Comuni",
+        f'<p>Banca Ifigest mette a disposizione della propria clientela, attraverso il portale <a href="{FUNDSTORE_URL}" target="_blank" rel="noopener">Fundstore.it</a>, l’accesso a migliaia di fondi, sicav di tutte le principali case di gestione italiane ed internazionali.</p>'
+        "<p>Fundstore.it è il più fornito supermercato online di fondi e Sicav in Italia e l’unico che permette di acquistarli utilizzando il proprio conto corrente, senza il pagamento di commissioni d’ingresso e di switch.</p>"
+        "<p>Fundstore.it conta sulla distribuzione di circa 8000 fondi di più di 70 operatori tra gestori italiani ed esteri. Indipendenza, trasparenza, sicurezza e velocità sono i vantaggi offerti agli investitori, che possono acquistare una vasta gamma di prodotti finanziari online in base a esigenze di investimento differenti e in virtù della ricchezza di informazioni sulle caratteristiche e sui profili degli strumenti finanziari individuati.</p>",
+        muted=True,
+        extra=partner_logo("logo-fundstore", FUNDSTORE_URL, "Fundstore"),
+    ),
+    "gestioni patrimoniali consulenza evoluta pir pac trading negoziazione titoli asset management linee di gestione strategia collocamento fondi comuni sicav fundstore",
 )
 
 add(
@@ -809,13 +871,21 @@ add(
     )
     + category(
         "sevian-fiduciaria", "users", "Sevian Fiduciaria",
-        "<p>Sevian Fiduciaria è la società fiduciaria, parte del Gruppo, che affianca la banca con servizi di <strong>intestazione fiduciaria, amministrazione e pianificazione successoria</strong>, offrendo a clienti privati, famiglie e imprese uno strumento di riservatezza, protezione e continuità nella gestione del patrimonio.</p>",
-        extra=pillars([
-            ("INTESTAZIONE FIDUCIARIA", "Gestione di partecipazioni, strumenti finanziari e altri beni tramite intestazione alla fiduciaria, nel pieno rispetto della riservatezza e della titolarità sostanziale del cliente."),
-            ("AMMINISTRAZIONE DI PATRIMONI", "Amministrazione di patrimoni mobiliari, con rendicontazione puntuale e supporto negli adempimenti, anche senza intestazione dei beni."),
-            ("PIANIFICAZIONE SUCCESSORIA", "Strutturazione e tutela del patrimonio in ottica di passaggio generazionale, per trasmettere valore tra le generazioni con serenità e continuità."),
-            ("RISERVATEZZA E PROTEZIONE", "Separazione e protezione degli asset, a garanzia di continuità e riservatezza nella gestione del patrimonio nel tempo."),
-        ]),
+        # testo di bancaifigest.com/i-nostri-servizi/family-office/
+        "<p>Sevian, società del Gruppo Bancario Ifigest, offre tutti i servizi fiduciari per persone fisiche, società ed enti. Attraverso la pianificazione e l’integrazione di obiettivi finanziari complessi, propone un servizio esclusivo che consente il consolidamento delle situazioni patrimoniali e i rendimenti riferibili anche ad altri intermediari.</p>"
+        "<p>Grazie a un’amministrazione fiduciaria di alto livello e un’attenta pianificazione fiscale, Sevian mette a disposizione professionalità e strumenti di analisi, che permettono il monitoraggio e controllo delle diverse tipologie di patrimonio.</p>"
+        "<p>Sevian si avvale, inoltre, della collaborazione di professionisti con comprovata esperienza in materia di trust, questo consente di strutturare soluzioni personalizzate ed innovative nell’ambito dell’amministrazione del patrimonio.</p>",
+        extra='<div class="tm-company-card">'
+        + '<img class="tm-company-logo" src="__IMGSRC:logo-sevian__" alt="Sevian Fiduciaria" width="200" height="200" loading="lazy">'
+        + "<div class=\"tm-company-text\"><p><strong>GRUPPO BANCARIO IFIGEST</strong><br>S.E.V.I.A.N – Studi Economici Valorizzazioni Iniziative Aziendali Negoziazioni S.r.l.</p>"
+        + "<p>Società autorizzata all’esercizio Attività Statistica e di Revisioni – Decreto 24-3-1970 Ministero Industria e Commercio ed iscritta all’Albo degli intermediari finanziari ex art. 106 TUB – Sezione separata delle società fiduciarie al n. 19480.</p>"
+        + f"<p>Sede Legale ed Amministrativa: P.za Soprarno 1 50125 Firenze<br>Tel. <a href=\"{tel_href('0552463255')}\">0552463255</a> – Fax. 0552463242<br>email: <a href=\"mailto:info@sevianfiduciaria.it\">info@sevianfiduciaria.it</a></p>"
+        + "<p>Cap. Sociale Euro 70.000,00 int. vers. – Reg. Soc. Trib. Firenze: 14411 – C.C.I.A.A. Firenze 163918 – C.F. e P.IVA 00481750487</p></div></div>"
+        + doc_group("Documenti", [
+            ("Informativa Clienti", "https://bancaifigest.com/PDF/sevian/Sevian_InfoClienti.pdf"),
+            ("Informativa Fornitori", "https://bancaifigest.com/PDF/sevian/Sevian_InfoFornitori.pdf"),
+        ])
+        + f'<div class="tm-category-intro tm-category-after">{SEVIAN_WHISTLEBLOWING}</div>',
     )
     + category(
         "valore-di-gruppo", "git-branch", "Valore di Gruppo",
@@ -1036,20 +1106,73 @@ add(
     "storia 1987 filosofia di gestione architettura aperta indipendente firenze",
 )
 
-STATS = [("861.147", "Utile attivo"), ("495.223", "Raccolta diretta da clientela"), ("3.986.234", "Raccolta indiretta da clientela")]
-ROWS = [
-    ("di cui Gestioni Patrimoniali Individuali", "2.633.943"),
-    ("Margine di intermediazione", "51.059"),
-    ("Utile d’esercizio", "7.337"),
-    ("Patrimonio netto", "159.357"),
-    ("Fondi propri", "111.401"),
-    ("Total capital ratio", "34,38%"),
+# Dati societari: stessi dati di bancaifigest.com/dati-societari/ (migliaia di euro)
+STATS = [("861.147", "Totale dell’attivo"), ("495.223", "Raccolta diretta da clientela"), ("3.986.234", "Raccolta indiretta da clientela")]
+# (titolo, [(voce, 31/12/2025, 31/12/2024, livello)]) livello: "" voce, "sub" sottovoce, "total" totale
+DATA_TABLES = [
+    ("Dati patrimoniali", [
+        ("Cassa e disponibilità liquide", "101.804", "326.983", ""),
+        ("Attività finanziarie valutate al fair value con impatto a conto economico", "32.763", "37.787", ""),
+        ("a) attività finanziarie detenute per la negoziazione", "26.831", "35.122", "sub"),
+        ("c) attività finanziarie obbligatoriamente valutate al fair value", "5.932", "2.664", "sub"),
+        ("Attività finanziarie valutate al fair value con impatto sulla redditività complessiva", "113.465", "39.671", ""),
+        ("Attività finanziarie valutate al costo ammortizzato", "471.956", "403.080", ""),
+        ("a) crediti verso banche", "6.430", "13.537", "sub"),
+        ("b) crediti verso clientela", "465.527", "389.543", "sub"),
+        ("Partecipazioni", "48.935", "45.310", ""),
+        ("Avviamenti", "5.700", "5.700", ""),
+        ("Altre voci all’attivo", "86.524", "74.211", ""),
+        ("Totale dell’attivo", "861.147", "932.741", "total"),
+    ]),
+    ("Dati economici", [
+        ("Margini di interesse", "15.855", "14.389", ""),
+        ("Commissioni nette", "30.586", "25.926", ""),
+        ("Risultato di negoziazione e dividendi", "4.618", "4.962", ""),
+        ("Margine di intermediazione", "51.059", "45.278", "total"),
+        ("Rettifiche di valore nette", "-840", "17", ""),
+        ("Risultato della gestione finanziaria", "50.219", "45.295", "total"),
+        ("Costi operativi", "-39.463", "-37.668", ""),
+        ("Risultato operativo lordo", "10.756", "7.627", "total"),
+        ("Rettifiche di valore dell’avviamento", "0", "0", ""),
+        ("Utili (perdite) delle partecipazioni", "0", "1.726", ""),
+        ("Utile operativo al lordo delle imposte", "10.756", "9.353", "total"),
+        ("Imposte sul reddito dell’esercizio", "-3.419", "-1.998", ""),
+        ("Utile d’esercizio", "7.337", "7.355", "total"),
+    ]),
+    ("Assets Under Management", [
+        ("Raccolta diretta da clientela", "495.223", "614.396", ""),
+        ("Raccolta indiretta da clientela", "3.986.234", "3.495.622", ""),
+        ("di cui Gestioni Patrimoniali Individuali", "2.633.934", "2.313.870", "sub"),
+        ("di cui OICR ed altri prodotti collocati", "536.300", "519.452", "sub"),
+    ]),
+    ("Altre informazioni", [
+        ("Patrimonio netto", "159.357", "142.895", ""),
+        ("Fondi propri", "111.401", "97.966", ""),
+        ("Total Capital Ratio", "34,38%", "43,10%", ""),
+    ]),
 ]
 stats_html = "".join(
     f'<div><div class="tm-stat"><span class="tm-stat-value">{v}</span><span class="tm-stat-label">{l}</span></div></div>'
     for v, l in STATS
 )
-rows_html = "".join(f"<tr><th scope=\"row\">{l}</th><td>{v}</td></tr>" for l, v in ROWS)
+
+
+def data_table(title, rows):
+    body = "".join(
+        f'<tr class="tm-row-{lvl}"><th scope="row">{l}</th><td>{a}</td><td>{b}</td></tr>' if lvl
+        else f'<tr><th scope="row">{l}</th><td>{a}</td><td>{b}</td></tr>'
+        for l, a, b, lvl in rows
+    )
+    return (
+        f'<div><table class="tm-data-table tm-data-table-years"><caption>{title}</caption>'
+        '<thead><tr><th scope="col">Voce (migliaia di euro)</th><th scope="col">31/12/2025</th><th scope="col">31/12/2024</th></tr></thead>'
+        f"<tbody>{body}</tbody></table></div>"
+    )
+
+
+data_tables_html = "".join(data_table(t, r) for t, r in DATA_TABLES)
+DOC = "https://www.bancaifigest.com/PDF/Documentazione/"
+GOV = "https://www.bancaifigest.com/PDF/Governance/"
 
 add(
     "governance.html",
@@ -1061,38 +1184,74 @@ add(
   <div class="uk-container uk-container-large">
     <div class="tm-doc-section" id="dati-societari">
       <h2 class="tm-section-title">Dati societari</h2>
-      <p class="tm-measure">Capitale sociale euro 37.554.277,00 i.v. Società iscritta all'Albo delle Banche al Num. 5485 ed iscritta all'Albo dei Gruppi Bancari al num. 3185. Aderente al Fondo Interbancario di tutela dei depositi e al Fondo Nazionale di Garanzia. Siamo soggetti sottoposti al controllo di Banca d’Italia.</p>
+      <div class="tm-measure">
+        <p>Capitale sociale euro 37.554.277,00 i.v.</p>
+        <p>Società iscritta all'Albo delle Banche al Num. 5485 ed iscritta all'Albo dei Gruppi Bancari al num. 3185. Aderente al Fondo Interbancario di tutela dei depositi e al Fondo Nazionale di Garanzia.</p>
+        <p>Intermediario autorizzato all'esercizio dei servizi bancari e di investimento di collocamento, ricezione e trasmissione di ordini, gestione individuale di portafoglio di investimento e consulenza in materia di investimenti dalla Banca d'Italia con delibera del 19 aprile 2001.</p>
+        <p><strong>Autorità di controllo</strong><br>Banca d’Italia – Dipartimento Vigilanza Bancaria e Finanziaria – Servizio Supervisione Bancaria 2 – Divisione Gruppi Bancari II – Via Nazionale n. 187 – 00184 Roma</p>
+      </div>
+      <h3 class="tm-doc-group">Banca Ifigest S.p.A.: risultati di sintesi</h3>
       <p class="tm-caption">Dati al 31/12/2025 (€ migliaia)</p>
       <div class="uk-grid-small uk-child-width-1-3@s" uk-grid>{stats_html}</div>
-      <table class="tm-data-table"><tbody>{rows_html}</tbody></table>
+      <div class="uk-grid-large uk-child-width-1-2@l tm-data-tables" uk-grid>{data_tables_html}</div>
     </div>
 
     <div class="tm-doc-section" id="documenti">
       <h2 class="tm-section-title">Documenti</h2>
       {doc_accordion([
           ("Bilanci", [
-              "Bilancio d’esercizio Banca Ifigest SpA 2025", "Bilancio d’esercizio Banca Ifigest SpA 2024", "Bilancio d’esercizio Banca Ifigest SpA 2023",
-              "Informativa Stato per Stato 2025", "Informativa Stato per Stato 2024", "Informativa Stato per Stato 2023",
-              "Bilancio consolidato Gruppo Bancario Ifigest 2025", "Bilancio consolidato Gruppo Bancario Ifigest 2024", "Bilancio consolidato Gruppo Bancario Ifigest 2023",
+              ("Bilancio d’esercizio Banca Ifigest SpA 2025", DOC + "Bilanci/Bilancio2025BANCAIFIGEST.pdf"),
+              ("Bilancio d’esercizio Banca Ifigest SpA 2024", DOC + "Bilanci/Bilancio2024BANCAIFIGEST.pdf"),
+              ("Bilancio d’esercizio Banca Ifigest SpA 2023", DOC + "Bilanci/Bilancio2023BANCAIFIGEST.pdf"),
+              ("Informativa Stato per Stato 2025", DOC + "informativa_Stato_per_Stato_2025.pdf"),
+              ("Informativa Stato per Stato 2024", DOC + "informativa_Stato_per_Stato_2024.pdf"),
+              ("Informativa Stato per Stato 2023", DOC + "informativa_Stato_per_Stato_2023.pdf"),
+              ("Bilancio consolidato Gruppo Bancario Ifigest 2025", DOC + "Bilanci/BilancioConsolidato2025BANCAIFIGEST.pdf"),
+              ("Bilancio consolidato Gruppo Bancario Ifigest 2024", DOC + "Bilanci/BilancioConsolidato2024BANCAIFIGEST.pdf"),
+              ("Bilancio consolidato Gruppo Bancario Ifigest 2023", DOC + "Bilanci/BilancioConsolidato2023BANCAIFIGEST.pdf"),
           ]),
-          ("Documentazione Generale", ["Informazioni Generali", "Terzo Pilastro, Informativa al pubblico", "Patriot Act"]),
+          ("Documentazione Generale", [
+              ("Informazioni Generali", DOC + "003_Informazioni_Generali-2025.pdf"),
+              ("Terzo Pilastro, Informativa al pubblico", DOC + "001_Terzo_Pilastro_2026.pdf"),
+              ("Patriot Act", DOC + "Patriot_Act.pdf"),
+          ]),
       ])}
     </div>
     <div class="tm-doc-section" id="privacy">
       <h2 class="tm-section-title">Privacy</h2>
-      <div class="tm-docs-plain">{doc_list(['Informativa Privacy Utenti Web', 'Informativa Privacy Clienti', 'Informativa Privacy Fornitori', 'Informativa Privacy Videosorveglianza'])}</div>
+      <div class="tm-docs-plain">{doc_list([
+          ('Informativa Privacy Utenti Web', DOC + 'Privacy_utenti_web.pdf'),
+          ('Informativa Privacy Clienti', DOC + 'Privacy_clienti.pdf'),
+          ('Informativa Privacy Fornitori', DOC + 'Privacy_fornitori.pdf'),
+          ('Informativa Videosorveglianza', DOC + 'Informativa_videosorveglianza.pdf'),
+      ])}</div>
     </div>
     <div class="tm-doc-section" id="governance">
       <h2 class="tm-section-title">Governance</h2>
-      <div class="tm-docs-plain">{doc_list(['Statuto', 'Informativa sul Governo Societario', 'Regolamento per la gestione delle obbligazioni e delle operazioni con i soggetti in conflitto d’interesse', 'Policy conflitti'])}</div>
+      <div class="tm-docs-plain">{doc_list([
+          ('Statuto', GOV + 'Statuto2026.pdf'),
+          ('Informativa sul Governo Societario', GOV + 'Informativa_Governo_Societario2026.pdf'),
+          ('Regolamento per la gestione delle obbligazioni e delle operazioni con i soggetti in conflitto d’interesse', GOV + 'Regolamento_gestione_obbligazioni_conflitto_interessi2026.pdf'),
+          ('Policy conflitti', GOV + 'Policy_rilevazione_gestione_conflitti2026.pdf'),
+      ])}</div>
     </div>
     <div class="tm-doc-section" id="modello-231">
       <h2 class="tm-section-title">Modello 231</h2>
-      <div class="tm-docs-plain">{doc_list(['Modello Organizzativo ai sensi della Legge n.231 del 2001', 'Codice Etico', 'Code of Conduct'])}</div>
+      <div class="tm-docs-plain">{doc_list([
+          ('Modello Organizzativo ai sensi della Legge n.231 del 2001', DOC + '231/ModelloOrganizzativo-2025.pdf'),
+          ('Codice Etico', DOC + '231/CodiceEtico-2026.pdf'),
+          ('Code of Conduct', DOC + 'CodeofConduct.pdf'),
+      ])}</div>
     </div>
     <div class="tm-doc-section" id="brrd">
       <h2 class="tm-section-title">BRRD (Bail-In)</h2>
-      <div class="tm-docs-plain">{doc_list(['Informativa alla Clientela Bail-In', 'Banca d’Italia: che cosa cambia nella gestione delle crisi bancarie', 'D.Lgs. n. 180 del 16/11/2015 · D.Lgs. n. 181 del 16/11/2015', 'CONSOB: Comunicazione n. 0090430 del 24/11/2015'])}</div>
+      <div class="tm-docs-plain">{doc_list([
+          ('Informativa alla Clientela Bail-In', DOC + 'Bail-in/Informativa_alla_Clientela_Bail_In.pdf'),
+          ('Banca d’Italia: che cosa cambia nella gestione delle crisi bancarie', DOC + 'Bail-in/gestione_crisi_bancarie.pdf'),
+          ('D.Lgs. n. 180 del 16/11/2015: Attuazione normativa BRRD', DOC + 'Bail-in/DLGS_180_2015_Direttiva_BRR_(Bail-in).pdf'),
+          ('D.Lgs. n. 181 del 16/11/2015: Modifiche al TUB ed al TUF', DOC + 'Bail-in/DLGS_181_2015_Modifiche_TUB_TUF_(Bail-in).pdf'),
+          ('CONSOB: Comunicazione n. 0090430 del 24/11/2015', DOC + 'Bail-in/Comunicato_Consob_-_bail_in.pdf'),
+      ])}</div>
     </div>
   </div>
 </section>""",
@@ -1207,11 +1366,6 @@ INFO_COLLOCAMENTO = [
         ("TS XS3184499963.pdf", COLL + "XS3184499963/TS%20XS3184499963.pdf"),
     ]),
 ]
-
-
-def doc_group(title, docs, intro=""):
-    """Gruppo di documenti senza fisarmonica: sottotitolo + elenco."""
-    return f'<div class="tm-doc-group-block"><h3 class="tm-doc-group">{title}</h3>{intro}<div class="tm-docs-plain">{doc_list(docs)}</div></div>'
 
 
 def doc_accordion_html(groups):
@@ -1424,11 +1578,12 @@ add(
     <div class="tm-cta">
       <h2 class="tm-cta-title">Invia la tua segnalazione</h2>
       <div class="tm-cta-actions">
-        <a class="uk-button uk-button-default tm-button-light-outline" href="#">Invia una segnalazione interna</a>
+        <a class="uk-button uk-button-default tm-button-light-outline" href="https://private.mygovernance.it/mywhistleblowing/banca-ifigest/84588" target="_blank" rel="noopener">Invia una segnalazione interna</a>
         <a class="tm-link-light" href="https://whistleblowing.anticorruzione.it/" target="_blank" rel="noopener">Invia una segnalazione all’ANAC <span uk-icon="icon: arrow-right"></span></a>
       </div>
     </div>
     <p class="tm-cta-note">Per ogni ulteriore informazione in merito al Sistema Interno di Segnalazione delle Violazioni, si rinvia alla Policy di Gruppo scaricabile <a href="https://www.bancaifigest.com/PDF/Documentazione/policy-sistema-whisteblowing-1.pdf" target="_blank" rel="noopener">qui</a></p>
+    <div class="tm-cta-note">{SEVIAN_WHISTLEBLOWING}</div>
   </div>
 </section>""",
     "segnalazione violazioni anac d.lgs 24/2023 policy di gruppo",
@@ -1455,6 +1610,7 @@ add(
 # collegati non sono accessibili (pagine web verificate WCAG 2.2 AA); poi tornare a "conforme" e togliere "Contenuti non accessibili".
 # Indirizzo definitivo del sito: l'IT lo pubblicherà su bancaifigest.it (il .com resta il sito attuale).
 SITE_URL = "https://bancaifigest.it"
+# "Il Fornitore dichiara e garantisce...": testo fornito dalla Compliance (11/12/2026)
 ACCESSIBILITY_SITE_URL = SITE_URL + "/"
 AGID_DIFENSORE_URL = "https://www.agid.gov.it/it/agenzia/difensore-civico-per-il-digitale"
 add(
@@ -1471,8 +1627,8 @@ add(
   <div class="uk-container uk-container-large">
     <div class="uk-grid-large uk-child-width-1-2@m" uk-grid>
       <div>
-        {block("Informazioni sul sito", "<p>Il sito web è stato pubblicato in data: Dicembre 2026.</p><p>Sono stati effettuati test di usabilità: No.</p>")}
-        {block("Informazioni sulla struttura", "<p>Il numero di dipendenti con disabilità presenti in azienda è 8.</p>")}
+        {block("Informazioni sul sito", "<p>Il sito web è stato pubblicato in data: 15 dicembre 2026.</p><p>Sono stati effettuati test di usabilità: No.</p>"
+            + "<p>Il Fornitore dichiara e garantisce che il presente sito web, pubblicato in data 15 dicembre 2026, è conforme alla normativa vigente e applicabile in materia di accessibilità digitale, con particolare riferimento ai requisiti tecnici previsti dalle WCAG 2.1, livello AA, e successive disposizioni applicabili.</p>")}
         {block("Obiettivi di accessibilità", "<p>L’azienda indica i seguenti obiettivi di accessibilità per l’anno 2026 e 2027:</p>" + link_list(["Adeguamento delle segnalazioni raccolte a seguito del presente monitoraggio.", "Verifica di un nuovo campione di pagine entro giugno 2027.", "Miglioramento dell’accessibilità dei documenti PDF.", "Adozione di linee guida e buone pratiche per la produzione dei nuovi contenuti in conformità ai requisiti di accessibilità."]))}
         {block("Standard di riferimento", "<p>La valutazione è stata effettuata con una metodologia di verifica a campione.</p>" + link_list(["Norma europea EN 301 549 Requisiti di accessibilità per prodotti e servizi ICT UNI EN 301549.", "Linee guida per l’accessibilità dei contenuti Web (WCAG) 2.2."]))}
         {block("Stato di conformità", "<p>Questo sito web è parzialmente conforme ai requisiti previsti dall’allegato A alla norma UNI EN 301549 in ragione dei casi di non conformità elencati di seguito.</p>")}
@@ -1499,7 +1655,7 @@ add(
         <a class="uk-button uk-button-default tm-button-light-outline" href="mailto:organizzazione@bancaifigest.it">Scrivi a organizzazione@bancaifigest.it</a>
       </div>
     </div>
-    <p class="tm-cta-note">Banca Ifigest Spa mette a disposizione l’indirizzo e-mail <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a> per notificare i casi di mancata conformità e per richiedere informazioni e contenuti che sono esclusi dall’ambito di applicazione della Direttiva. Il responsabile delle segnalazioni inoltrate dagli utenti è Giulia Susini. In caso di risposta insoddisfacente o di mancata risposta, nel termine di trenta giorni, alla notifica o alla richiesta, l’interessato può inoltrare una segnalazione utilizzando la modalità indicata nel <a href="{AGID_DIFENSORE_URL}" target="_blank" rel="noopener">sito istituzionale di AgID</a>.</p>
+    <p class="tm-cta-note">Banca Ifigest SpA mette a disposizione l’indirizzo e-mail <a href="mailto:organizzazione@bancaifigest.it">organizzazione@bancaifigest.it</a> per notificare i casi di mancata conformità e per richiedere informazioni e contenuti che sono esclusi dall’ambito di applicazione della Direttiva. Il responsabile delle segnalazioni inoltrate dagli utenti è Giulia Susini. In caso di risposta insoddisfacente o di mancata risposta, nel termine di trenta giorni, alla notifica o alla richiesta, l’interessato può inoltrare una segnalazione utilizzando la modalità indicata nel <a href="{AGID_DIFENSORE_URL}" target="_blank" rel="noopener">sito istituzionale di AgID</a>.</p>
   </div>
 </section>""",
     "accessibilità wcag en 301 549 agid segnalazioni",
@@ -1615,6 +1771,103 @@ add(
   </div>
 </section>""",
     "pos esercenti pagamenti nexi incasso professionisti imprese proposte commerciali",
+)
+
+# Investimenti ESG: tutti i contenuti di bancaifigest.com/investimenti-esg/ (testata: immagini ex Collocamento)
+ESG_PDF = "https://bancaifigest.com/PDF/SostenibiltaESG/"
+ESG_LINES = ["N16_GPFOBB", "N17_GPFBIL", "N18_GPF_EQ", "N2_BOND", "N3_CAPITAL", "N5_EQUITY", "N6_REDDITO", "N80_ETF_LR", "N81_ETF_BL", "N82_ETF_EQ"]
+
+
+def esg_label(line):
+    return "LINEA " + line
+
+
+add(
+    "investimenti-esg.html",
+    "Investimenti ESG",
+    "I fattori ambientali, sociali e di governance nei servizi di investimento di Banca Ifigest: principi, obiettivi, prodotti sostenibili, governance, remunerazione e policy ESG.",
+    hero("Investimenti ESG", "I fattori ambientali, sociali e di governance nei nostri servizi di investimento")
+    + category(
+        "principi-esg", "world", "I principi ESG",
+        "<p>Il concetto di “finanza sostenibile” che tiene in considerazione i fattori di tipo ambientale (Environmental), sociale (Social) e di governo (Governance), i cosiddetti fattori ESG, nel processo decisionale di investimento, indirizzando i capitali verso attività e progetti sostenibili a più lungo termine, è stato avviato con la sottoscrizione di vari accordi sul clima promossi dalle convenzioni internazionali delle Nazioni Unite, tra questi l’Agenda 2030 ed i relativi 17 Obiettivi dello Sviluppo Sostenibile o Sustainable Development Goals (‘SDGs’) dell’Agenda 2030 delle Nazioni Unite.</p>"
+        "<p>Di seguito si riportano le principali convenzioni internazionali:</p>"
+        + link_list([
+            "la Dichiarazione Universale dei Diritti Umani,",
+            "la Dichiarazione dell’Organizzazione internazionale del Lavoro (ILO) sui principi e diritti fondamentali del lavoro,",
+            "la Dichiarazione di Rio sull’Ambiente e Sviluppo,",
+            "la Convenzione delle Nazioni Unite contro la corruzione,",
+            "l’Accordo di Parigi del 2015 che promuove la transizione verso una economia a basse emissioni di carbonio.",
+        ])
+        + '<h3 class="tm-doc-group">Riferimenti normativi</h3>'
+        "<p>I principali riferimenti normativi sono riconducibili ai seguenti Regolamenti:</p>"
+        "<p>Il <strong>Regolamento (UE) 2019/2088 del Parlamento Europeo e del Consiglio del 27 novembre 2019</strong>, relativo all’informativa sulla sostenibilità nel settore dei servizi finanziari (‘SFDR’), introduce una serie di obblighi di disclosure sull’integrazione dei rischi di sostenibilità e la considerazione degli effetti negativi per la sostenibilità nei processi di investimento. Gli obblighi di disclosure hanno un doppio ambito di applicazione: a livello di soggetto e a livello di prodotto e diverse modalità di attuazione, ossia tramite la pubblicazione di informazioni sul sito internet della società, nell’informativa precontrattuale dei prodotti e nelle comunicazioni periodiche. Le informazioni oggetto della disclosure sono di due tipologie: quelle legate ai rischi di sostenibilità e quelle legate ai principali effetti negativi delle decisioni di investimento sui fattori di sostenibilità (i Principal Adverse Impact o ‘PAI’).</p>"
+        "<p>Il <strong>Regolamento (UE) 852/2020</strong> ha introdotto nel sistema normativo europeo la tassonomia delle attività economiche eco-compatibili, che consiste in una classificazione delle attività che possono essere considerate sostenibili in base agli obiettivi ambientali dell’Unione Europeo e in base ad altre clausole di carattere sociale.</p>"
+        "<p>La <strong>Direttiva CSRD (Corporate Sustainability Reporting Directive)</strong> – Direttiva (UE) 2022/2464 è una normativa dell’Unione Europea che <strong>riforma e potenzia il sistema di rendicontazione sulla sostenibilità</strong> da parte delle imprese. Sostituisce la precedente <strong>Direttiva NFRD (2014/95/UE)</strong>, ampliandone <strong>ambito, contenuti e obblighi</strong>.</p>",
+        muted=True,
+    )
+    + category(
+        "obiettivi", "bolt", "Obiettivi",
+        "<p>Il Regolamento SFDR identifica come il rischio di sostenibilità, ossia il rischio che i fattori ambientali, sociali o di governance incidano negativamente sul valore dell’investimento finanziario. Il Regolamento SFDR, pertanto, richiede una progressiva integrazione dei rischi ESG nei processi di investimento e della valutazione in tali processi degli effetti negativi sulla sostenibilità delle decisioni di investimento e della consulenza prestata dagli intermediari.</p>"
+        "<p>Banca Ifigest con l’obiettivo di integrare il sistema dei rischi aziendali con i rischi ESG, ha intrapreso un processo di pianificazione di interventi nelle procedure interne ed informatiche adottate che ha coinvolto varie aree aziendali, tra queste finanza e credito. Partendo dal proprio core business, la Banca ha progressivamente integrato i fattori ESG nell’attività di gestione patrimoniale, orientando le scelte di investimento in società che rispettano i principi di sostenibilità, nonché privilegiando la selezione di OICR o altri prodotti di investimento ex Art.8 del Regolamento SFDR. Il processo di adeguamento ai principi di finanza sostenibile comporta altresì una progressiva revisione della governance dei prodotti concernente la prestazione di tutti i servizi di investimento.</p>"
+        "<p>Banca Ifigest ha avviato una revisione del processo di investimento iniziando a considerare alcune dei principali effetti negativi delle decisioni di investimento sui fattori di sostenibilità riferibili alle gestioni patrimoniali, nonché adottando criteri utili alla misurazione dei rischi ESG e dei rating di sostenibilità.</p>",
+    )
+    + category(
+        "prodotti-sostenibili", "album", "Gestioni di portafogli",
+        "<p>Il processo di investimento del servizio di Gestione di Portafogli ha integrato nell’analisi dei titoli e dei fondi facenti parte dell’asset allocation una metodologia di valutazione, misurazione e monitoraggio dei fattori ESG.</p>"
+        "<p>Attualmente, la Banca applica, sulla base delle informazioni fornite da specifici infoprovider esterni, un rating di sostenibilità ai propri investimenti, escludendo di fatto emittenti di settori particolarmente controversi con bassi rating di sostenibilità e che non rispettano i diritti umani e dei lavoratori o che facciano uso sistematico della corruzione nel business.</p>"
+        "<p>Per maggiori informazioni sulle modalità con cui la Banca tiene in considerazione, nell’ambito del servizio di Gestione di Portafogli, gli effetti negativi delle decisioni di investimento sui fattori di sostenibilità, si rimanda alla “Dichiarazione sulla considerazione dei principali effetti negativi sui fattori di sostenibilità”.</p>",
+        muted=True,
+        extra=doc_group("Documenti", [
+            ("Dichiarazione sui principali effetti negativi delle decisioni di investimento sui fattori di sostenibilità (data di pubblicazione: 12/06/2024 – versione n. 1.0)", ESG_PDF + "descrizione-principali-effetti-negativi-sostenibilita.pdf"),
+        ])
+        + '<h3 class="tm-doc-group tm-category-subhead">Linee di gestione Ex Art. 8</h3>'
+        + '<div class="tm-category-intro">'
+        "<p>Nella propria offerta di prodotti sostenibili la Banca rende disponibile una nuova famiglia di linee di gestione ex. Art. 8.</p>"
+        "<p>Per tali prodotti la strategia di investimento ha l’intento di promuovere anche caratteristiche ambientali e/o sociali e il perseguimento di investimenti che rispettino prassi di buona governance. L’investimento è quindi focalizzato su prodotti che si distinguono per elevati rating di sostenibilità e/o che rispettano i dettami ex art. 8 della normativa prevista dal regolamento (UE) 2019/2088.</p>"
+        "<p>L’utilizzo prevalente di prodotti che promuovono caratteristiche ambientali e/o sociali tramite investimenti in imprese con prassi di buona governance o che abbiano come obiettivo investimenti sostenibili ha lo scopo di garantire elevati rating di sostenibilità a livello di portafoglio.</p>"
+        "<p>Per misurare e monitorare le caratteristiche ambientali o sociali o l’impatto sostenibile complessivo del portafoglio di investimento, viene utilizzato il rating di sostenibilità fornito da un qualificato ESG data provider internazionale. Inoltre, la classificazione dei fondi secondo i dettami della normativa ex. Art. 8 è il requisito fondamentale per l’inclusione nel portafoglio.</p>"
+        "</div>"
+        + doc_accordion([
+            ("Schede ESG delle linee", [("Scheda ESG " + esg_label(l), f"{ESG_PDF}{l}-1.pdf") for l in ESG_LINES]),
+            ("Informativa periodica", [("Allegato IV " + esg_label(l), f"{ESG_PDF}InformativaPeriodica/Allegato-IV-Linea-{l.replace('_', '-')}-3.pdf") for l in ESG_LINES]),
+            ("Informativa sulla sostenibilità", [("Ex Art. 10 " + esg_label(l), f"{ESG_PDF}InformativaDiSostenibilita/Ex-art-10-LINEA-{l}.pdf") for l in ESG_LINES]),
+        ]),
+    )
+    + category(
+        "consulenza", "commenting", "Consulenza",
+        "<p>Anche per il servizio di consulenza, Banca Ifigest ha intrapreso un percorso di sostenibilità in linea con quanto espresso dalla Commissione Europea nel proprio Action Plan, con il proposito di favorire una crescita inclusiva e sostenibile.</p>"
+        "<p>Nell’ambito del servizio di consulenza in materia di investimenti, la Banca ha integrato nei propri processi con la valutazione dei rischi di sostenibilità confrontando il profilo ESG espresso dal Cliente nell’apposito questionario con il c.d. “scoring ESG” fornito da provider esterni specializzati nell’analisi di tali tematiche, secondo una scala di valori da 1 a 10 (valore più alto); nel caso in cui gli interessi del Cliente non risultino coerenti con lo scoring degli strumenti finanziari oggetto di raccomandazione, il mancato allineamento viene segnalato al Cliente con apposito alert.</p>",
+    )
+    + category(
+        "governance-esg", "git-branch", "Governance ESG",
+        "<p>In tema di Governance ESG, il Consiglio di Amministrazione di Banca Ifigest, al fine di supervisionare e guidare le iniziative ambientali, sociali e di governance della Banca e di supportare il Consiglio di Amministrazione nella definizione degli indirizzi strategici inerenti le tematiche sulla sostenibilità, ha istituito un Comitato ESG, avente come componenti i responsabili di tutte le principali aree della Banca.</p>"
+        "<p>In tema di sostenibilità, il Comitato ESG ha il compito di guidare la Banca verso pratiche più sostenibili e responsabili integrando i criteri di sostenibilità ambientale, sociale e di governance nelle strategie e nella operatività della Banca, ricercando una creazione di valore a lungo termine per l’azienda e per la società, come, a titolo di esempio:</p>"
+        + link_list([
+            "supporta il CdA nelle decisioni strategiche per integrare i criteri ESG nel piano industriale;",
+            "svolge funzioni di natura istruttoria, propositiva e consultiva su iniziative, partnership ed attività di formazione relative alle tematiche ESG;",
+            "promuove una cultura aziendale orientata alla sostenibilità, sensibilizzando e formando i dipendenti su questi temi.",
+        ]),
+        muted=True,
+    )
+    + category(
+        "politiche-di-remunerazione", "credit-card", "Politiche di remunerazione",
+        "<p>Con la predisposizione di adeguate procedure e policy in materia ESG, saranno conseguentemente adottate misure in materia di remunerazione che instaurino una correlazione tra il conseguimento di obiettivi di sostenibilità e le remunerazioni, come disciplinato nella Policy interna sulle remunerazioni adottata dalla Banca.</p>"
+        "<p>Le Politiche di Remunerazione applicate da Banca Ifigest tengono conto della performance delle gestioni patrimoniali anche in tema di sostenibilità, ai sensi ex art. 5 della SFDR e sono coerenti con i Valori, la Mission, la Vision della Banca, rispettando le disposizioni normative tempo per tempo vigenti. I meccanismi di remunerazione e di incentivazione sono finalizzati al buon governo della Società nonché alla sostenibilità. Il sistema premiante della Banca si basa su processi che tengono in considerazione il rischio di sostenibilità, prevedendo, nei servizi di investimento, la limitazione di investimenti in strumenti finanziari (OICR/Etf) con un basso rating di sostenibilità.</p>"
+        "<p>A seguito della revisione delle Politiche di Remunerazione per l’anno 2025, la Banca è determinata a perseguire una sostenibilità di lungo periodo del business, anche attraverso una diligente implementazione di buone prassi che supportino il raggiungimento di obiettivi legati all’impatto ambientale, sociale e legati alla qualità e all’etica nella governance delle imprese.</p>"
+        "<p>Ad oggi in linea con quanto previsto dal piano presentato a Banca d’Italia, la Banca è in linea con il traguardo degli obiettivi prefissati.</p>"
+        "<p>Inoltre, le Politiche di remunerazione riflettono i principi di neutralità per assicurare, anche al personale delle società del Gruppo, la parità di trattamento a prescindere dal genere, così come da ogni altra forma di diversità, basando i criteri di valutazione e remunerazione esclusivamente sul merito e sulle competenze professionali.</p>"
+        "<p>All’Assemblea è data un’informativa chiara ed esaustiva circa le modalità con cui la Politica di remunerazione assicura la neutralità di genere.</p>"
+        "<p>In tale contesto la Banca è in procinto di avviare un percorso volto alla certificazione della parità di genere sulla base della prassi UNI/PdR 125:2022.</p>"
+        "<p>Da ultimo, a livello di struttura, si è stabilito che i Material Risk Takers devono avere un equo bilanciamento tra obiettivi finanziari e non finanziari, a seconda delle specifiche imposte dal ruolo ricoperto, nonchè almeno un obiettivo che preveda un diretto collegamento con i fattori ambientali, sociali e di governance (ESG). Le scorecard destinate agli MRT sono quindi state completate con un obiettivo dedicato e uguale per tutti, in modo che le figure di vertice della Banca concorrano in maniera solidale al raggiungimento anche degli impegni di sostenibilità.</p>",
+    )
+    + category(
+        "esg-policy", "file-text", "ESG Policy",
+        "<p>La Banca comunicherà prontamente eventuali variazioni concernenti la propria politica di sostenibilità, in considerazione dei futuri sviluppi societari, strategici e regolamentari.</p>"
+        '<p>Documento aggiornato al 29/05/2025 – Per ulteriori informazioni, contattare: <a href="mailto:esg@bancaifigest.it">esg@bancaifigest.it</a></p>',
+        muted=True,
+        extra=doc_group("Documenti", [("Banca Ifigest ESG Policy", "https://www.bancaifigest.com/PDF/SostenibiltaESG/Banca_Ifigest_ESG_Policy_29_05_2025.pdf")]),
+    ),
+    "esg sostenibilità sfdr pai tassonomia csrd art. 8 art. 10 linee di gestione informativa periodica comitato esg remunerazione policy",
 )
 
 # Finanza Strutturata (hero in arrivo)
@@ -1738,7 +1991,7 @@ def careers_text():
     return f"""
 <section class="uk-section tm-section-form">
   <div class="uk-container uk-container-large">
-    <p class="tm-form-intro tm-careers-text">Invia la tua candidatura inviando una mail all'indirizzo {mail}, allegando il tuo cv e specificando la società e/o la posizione specifica desiderata.</p>
+    <p class="tm-form-intro tm-careers-text">Invia la tua candidatura scrivendo all'indirizzo {mail}, allegando il tuo cv e specificando: nome, cognome, numero di cellulare e la società e/o la posizione per la quale si desidera candidarsi.</p>
     <p class="tm-form-intro tm-careers-text">Per richiedere informazioni o supporto, è possibile fare riferimento all'indirizzo: {mail}.</p>
   </div>
 </section>"""
@@ -1822,7 +2075,7 @@ def main():
     index = [
         {"url": slug, "title": title, "description": description, "text": f"{keywords} {text_of(body)}"}
         for slug, title, description, body, keywords in PAGES
-        if slug != "cerca.html"
+        if slug != "cerca.html" and slug not in UNLINKED
     ]
     (ROOT / "assets/js/search-index.js").write_text(
         "/* Generato da tools/build.py: non modificare a mano. */\n"

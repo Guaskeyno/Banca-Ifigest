@@ -1251,3 +1251,36 @@ p, li, td, th, dd, dt, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
 
 /* Richiedi il tuo POS: due CTA affiancate */
 .tm-cta-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 24px; }
+
+/* Dati societari: tabelle dei risultati con anni a confronto */
+.tm-measure p { margin: 0 0 12px; }
+.tm-measure + .tm-doc-group { margin-top: 40px; }
+.tm-data-tables { margin-top: 8px; }
+.tm-data-table-years caption { caption-side: top; text-align: left; padding: 0 0 8px; font-weight: 700; font-size: 17px; color: var(--ifg-dark); }
+.tm-data-table-years thead th { padding: 8px 0; font-size: 14px; font-weight: 700; border-bottom: 2px solid var(--ifg-dark); }
+.tm-data-table-years thead th + th { text-align: right; width: 7.5em; }
+.tm-data-table-years th,
+.tm-data-table-years td { padding: 12px 0; }
+.tm-data-table-years td { font-weight: 400; white-space: nowrap; padding-left: 16px; }
+.tm-data-table-years .tm-row-sub th { padding-left: 20px; font-size: 15px; }
+.tm-data-table-years .tm-row-total th,
+.tm-data-table-years .tm-row-total td { font-weight: 700; }
+
+/* Logo partner cliccabile (es. Fundstore) e scheda società (es. Sevian) */
+.tm-partner-logo { display: inline-block; margin-top: 32px; border: 1px solid var(--ifg-line); background: var(--ifg-white); }
+.tm-partner-logo img,
+.tm-company-logo { display: block; width: 160px; height: 160px; object-fit: contain; }
+.tm-company-card { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-start; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--ifg-line); }
+.tm-company-logo { border: 1px solid var(--ifg-line); background: var(--ifg-white); }
+.tm-company-text { flex: 1 1 320px; max-width: 760px; }
+.tm-company-text p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; }
+.tm-company-text a { text-decoration: underline; }
+.tm-category .tm-company-card + .tm-doc-group-block { margin-top: 32px; }
+.tm-category-after { margin-top: 8px; }
+.tm-category-after a { text-decoration: underline; overflow-wrap: anywhere; }
+.tm-category-subhead { margin-top: 56px; }
+.tm-category .tm-doc-group-block + .tm-category-subhead + .tm-category-intro { margin-bottom: 32px; }
+.tm-category-intro .tm-bullet-list + p,
+.tm-category-intro .tm-bullet-list + h3 { margin-top: 20px; }
+.tm-category-intro h3.tm-doc-group { margin-top: 32px; }
+.tm-cta-note a { overflow-wrap: anywhere; }

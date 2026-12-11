@@ -35,10 +35,11 @@ Poi apri http://localhost:8000.
 ## Segnaposto da completare
 
 - Immagini: testate caricate in `assets/img/pages/`; i blocchi ancora senza immagine (compresi i 5 loghi del Gruppo) sono elencati in `assets/img/pages/README.md`. Estensioni accettate: `.jpg`, `.jpeg`, `.png`, `.svg`, `.webp`.
-- Link senza destinazione (`#`): documenti PDF, segnalazione interna whistleblowing, schede prodotto MIFID II.
+- Tutti i documenti sono collegati (nessun link `#`), tranne il PDF “Gestione dei consensi alle Terze Parti” (Informazioni), in attesa del file.
+- Collocamento (`collocamento.html`): pagina mantenuta ma scollegata dal sito (fuori dal menu, dalla ricerca interna e con `noindex`), in attesa dei nuovi contenuti; per ricollegarla, riaggiungerla in `NAV` e toglierla da `UNLINKED` in `tools/build.py`. Le sue immagini di testata sono passate a Investimenti ESG.
+- Investimenti ESG (`investimenti-esg.html`, menu Prodotti e Servizi): tutti i contenuti di bancaifigest.com/investimenti-esg/, con i documenti ESG in `documenti/SostenibiltaESG/`.
 - Testo provvisorio (Lorem ipsum): Collocamento (Club Deal, FIA, Certificati, Polizze); Gestioni Patrimoniali (due sezioni); due blocchi ciascuna su Prodotti Assicurativi, Richiedi il tuo POS, Finanza Strutturata, Lombard Loans, Debt Advisory.
 - Trasparenza, Dichiarazione di Accessibilità e Disconoscimento operazioni (link nel footer) riprendono i contenuti delle pagine corrispondenti di bancaifigest.com, con il layout di Whistleblowing.
-- Area Soci e Informazioni: i documenti puntano ai file su bancaifigest.com.
 - Le quattro Divisioni (Private Banking, Corporate & Investment Banking, Asset Management, Global Capital Markets) sono sezioni della pagina Il Gruppo, senza pagine dedicate. Lombard Loans e Debt Advisory restano online ma non sono collegate dal menu.
 
 ## Privacy Policy
